@@ -316,7 +316,10 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size
   .tz-ctable thead th{font-size:12px}
   .tz-cgrid{grid-template-columns:1fr}
 }
-.tz-pdfp{padding:26px 22px !important}
+.tz-pdfp{padding:26px 22px}
+.tz-paper.tz-pdfp{width:100%;max-width:820px;margin:0 auto;min-height:1160px;box-shadow:0 6px 28px rgba(0,0,0,.14)}
+@media (max-width:600px){.tz-paper.tz-pdfp{padding:18px 12px;min-height:0}}
+@page{size:A4 portrait;margin:10mm}
 .tz-pdfp .tz-rtitle{font-size:22px}
 .tz-pdfp .tz-rtable{font-size:11px}
 .tz-pdfp .tz-rtable th,.tz-pdfp .tz-rtable td{padding:6px 4px}
@@ -330,6 +333,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size
   .tz-reportbar{display:none !important}
   .tz-paper{box-shadow:none;border-radius:0;padding:12px 4px}
   .tz-rtw{overflow:visible}
+  .tz-paper.tz-pdfp{min-height:0;box-shadow:none;max-width:none;padding:0}
   .tz-rtable thead{display:table-header-group}
   .tz-rtable tr,.tz-rf,.tz-rfive>div,.tz-rdisc{break-inside:avoid;page-break-inside:avoid}
   .tz-rsec{break-after:avoid;page-break-after:avoid}
@@ -391,7 +395,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size
       </div>
       <p class="tz-rnote">입력한 이름은 이 화면에만 표시되고 어디에도 저장되거나 전송되지 않아요. 정렬 기준으로 고른 기간 열은 표에서 초록색으로 강조돼요.</p>
     </div>
-    <div class="tz-paper">
+    <div class="tz-paper tz-pdfp">
       <div class="tz-rhead">
         <div>
           <p class="tz-rkicker">고객 안내용 참고자료</p>
@@ -640,7 +644,7 @@ var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년']
         scale: 2, backgroundColor: '#ffffff', windowWidth: 1200, logging: false,
         onclone: doc => {
           const p = doc.querySelector('#report .tz-paper');
-          if (p) { p.classList.add('tz-pdfp'); p.style.width = '820px'; p.style.maxWidth = 'none'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; p.style.border = '0'; }
+          if (p) { p.classList.add('tz-pdfp'); p.style.width = '820px'; p.style.maxWidth = 'none'; p.style.minHeight = '0'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; p.style.border = '0'; }
           doc.querySelectorAll('.tz-rtw').forEach(x => { x.style.overflow = 'visible'; });
           if (!p) return;
           const pr = p.getBoundingClientRect();
