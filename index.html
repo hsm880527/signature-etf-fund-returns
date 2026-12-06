@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>시그니처 ETF변액 2.0 펀드 수익률</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--color-bg:#ffffff;--color-panel:#f7f8fa;--color-fg:#191f28;--color-fg-muted:#6b7684}
+*{box-sizing:border-box}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size-adjust:100%}
+</style>
+</head>
+<body>
+<style>
+.tz{--tz-blue:#2f7cf6;--tz-up:#f04452;--tz-down:#2f7cf6;--tz-r:22px;--tz-soft:color-mix(in srgb,var(--color-fg) 4%,transparent);--tz-line:color-mix(in srgb,var(--color-fg) 7%,transparent);
+  font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--color-fg);max-width:760px;margin:0 auto;padding:28px 20px 48px;display:flex;flex-direction:column;gap:28px;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased}
+.tz-pill{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--tz-soft);color:var(--color-fg-muted);font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.tz-pill i{width:6px;height:6px;border-radius:50%;background:var(--tz-blue);display:inline-block}
+.tz-eyebrow{font-size:clamp(22px,4.6vw,30px);font-weight:800;color:#006233;letter-spacing:-0.025em;line-height:1.3;margin:0 0 14px}
+.tz-hero h1{font-size:clamp(24px,5.2vw,34px);line-height:1.35;font-weight:700;margin:0;letter-spacing:-0.02em}
+.tz-hero h1 .tz-fund{color:var(--tz-blue)}
+.tz-heronum{font-size:clamp(44px,11vw,68px);font-weight:800;letter-spacing:-0.035em;line-height:1.05;margin-top:14px;font-variant-numeric:tabular-nums}
+.tz-asof{margin-top:10px;font-size:14px;color:var(--color-fg-muted)}
+.tz-up{color:var(--tz-up)} .tz-down{color:var(--tz-down)}
+.tz-seg{display:flex;gap:4px;background:var(--tz-soft);border-radius:14px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.tz-seg::-webkit-scrollbar,.tz-chips::-webkit-scrollbar{display:none}
+.tz-seg button{flex:1 0 auto;border:0;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.tz-seg button[aria-pressed="true"]{background:var(--color-bg);color:var(--color-fg);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tz-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px}
+.tz-chips button{flex:0 0 auto;border:0;font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;background:var(--tz-soft);color:var(--color-fg-muted);cursor:pointer}
+.tz-chips button[aria-pressed="true"]{background:var(--color-fg);color:var(--color-bg)}
+.tz-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tz-card{background:var(--color-panel);border-radius:var(--tz-r);padding:22px;min-width:0;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.tz-card h3{margin:0;font-size:14px;font-weight:600;color:var(--color-fg-muted)}
+.tz-card .tz-v{font-size:30px;font-weight:800;letter-spacing:-0.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.tz-card .tz-n{font-size:15px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+.tz-sec h2{font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:-0.02em}
+.tz-sec .tz-desc{font-size:14px;color:var(--color-fg-muted);margin:0 0 14px}
+.tz-list{background:var(--color-panel);border-radius:var(--tz-r);padding:6px 0;box-shadow:0 2px 14px rgba(0,0,0,.04);min-height:240px}
+.tz-row{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;border-radius:14px;transition:background .15s}
+.tz-row:hover{background:var(--tz-soft)}
+.tz-rank{font-size:15px;font-weight:700;color:var(--color-fg-muted);text-align:center;font-variant-numeric:tabular-nums}
+.tz-rank.tz-top{color:var(--tz-blue)}
+.tz-name{font-size:16px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.tz-sub{font-size:13px;color:var(--color-fg-muted);margin-top:3px}
+.tz-bar{height:4px;border-radius:2px;background:var(--tz-line);margin-top:8px;overflow:hidden}
+.tz-bar span{display:block;height:100%;border-radius:2px}
+.tz-ret{text-align:right;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tz-detail{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.tz-detail div{background:var(--color-bg);border-radius:12px;padding:10px 8px;text-align:center}
+.tz-detail small{display:block;font-size:12px;color:var(--color-fg-muted);margin-bottom:2px}
+.tz-detail b{font-size:15px;font-variant-numeric:tabular-nums}
+.tz-detail .tz-meta{grid-column:1/-1;text-align:left;font-size:13px;color:var(--color-fg-muted);background:transparent;padding:2px 4px}
+.tz-detail .tz-info{grid-column:1/-1;text-align:left;padding:16px 16px 14px;border-radius:14px;background:var(--color-bg);cursor:auto}
+.tz-detail .tz-info div{background:transparent;padding:0;border-radius:0;text-align:left}
+.tz-infochips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tz-ichip{display:inline-flex;gap:4px;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--tz-soft)}
+.tz-ichip em{font-style:normal;color:var(--color-fg-muted);font-weight:500}
+.tz-detail .tz-info .tz-ihead{font-size:13px;font-weight:700;color:#006233;margin-bottom:6px}
+.tz-detail .tz-info .tz-hold{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.tz-detail .tz-info .tz-holdrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline;font-size:14px}
+.tz-holdn{font-weight:600;overflow-wrap:anywhere;display:flex;align-items:baseline;gap:8px}
+.tz-dot{flex:0 0 10px;width:10px;height:10px;border-radius:3px;display:inline-block;transform:translateY(1px)}
+.tz-detail .tz-info .tz-stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--tz-line);margin-bottom:6px}
+.tz-stack i{display:block;height:100%;min-width:2px;border-right:1px solid var(--color-bg)}
+.tz-stack i:last-child{border-right:0}
+.tz-holdw{font-weight:700;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.tz-idesc{margin:0;font-size:14px;line-height:1.65;color:var(--color-fg);word-break:keep-all;overflow-wrap:anywhere}
+.tz-empty{padding:40px 20px;text-align:center;color:var(--color-fg-muted);font-size:15px}
+.tz-more{background:var(--color-panel);border-radius:var(--tz-r);padding:4px 0;box-shadow:0 2px 14px rgba(0,0,0,.04)}
+.tz-more>summary{list-style:none;cursor:pointer;padding:18px 22px;font-size:16px;font-weight:600;display:flex;justify-content:space-between}
+.tz-more>summary::-webkit-details-marker{display:none}
+.tz-more>summary::after{content:"›";transform:rotate(90deg);color:var(--color-fg-muted);font-size:20px;line-height:1}
+.tz-more[open]>summary::after{transform:rotate(-90deg)}
+.tz-tw{overflow-x:auto;padding:0 12px 14px}
+.tz-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.tz-table th,.tz-table td{padding:10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--tz-line)}
+.tz-table th{color:var(--color-fg-muted);font-weight:600;cursor:pointer;user-select:none}
+.tz-table th:hover{color:var(--color-fg)}
+.tz-table th::after{content:" ↕";opacity:.35;font-size:11px}
+.tz-table th[aria-sort="descending"]{color:#006233}
+.tz-table th[aria-sort="descending"]::after{content:" ▼";opacity:1}
+.tz-table th[aria-sort="ascending"]{color:#006233}
+.tz-table th[aria-sort="ascending"]::after{content:" ▲";opacity:1}
+.tz-sorthint{font-size:13px;color:var(--color-fg-muted);margin:0 10px 8px}
+.tz-table th:first-child,.tz-table td:first-child,.tz-table th:nth-child(2),.tz-table td:nth-child(2){text-align:left}
+.tz-table td:first-child{font-weight:600}
+.tz-five{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.tz-fivecard{background:var(--color-panel);border-radius:var(--tz-r);padding:20px 18px 12px;box-shadow:0 2px 14px rgba(0,0,0,.04);min-width:0}
+.tz-fivecard h3{margin:0 0 8px 4px;font-size:15px;font-weight:800;letter-spacing:.02em}
+.tz-fivetbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tz-fivetbl th{font-size:12px;font-weight:600;color:var(--color-fg-muted);text-align:left;padding:6px 4px;border-bottom:1px solid var(--tz-line)}
+.tz-fivetbl th:last-child,.tz-fivetbl td:last-child{text-align:right}
+.tz-fivetbl td{padding:12px 4px;font-size:15px;border-bottom:1px solid var(--tz-line)}
+.tz-fivetbl tr:last-child td{border-bottom:0}
+.tz-fivetbl td:first-child{width:36px;font-weight:700;color:var(--color-fg-muted)}
+.tz-fivetbl td:nth-child(2){font-weight:600;overflow-wrap:anywhere}
+.tz-fivetbl td:last-child{font-weight:800;white-space:nowrap}
+.tz-notes{font-size:13px;line-height:1.7;color:var(--color-fg-muted)}
+.tz-notes ul{margin:0;padding-left:1.1em}
+.tz-topnav{display:flex;gap:6px;background:var(--tz-soft);border-radius:14px;padding:4px;align-self:stretch}
+.tz-navbtn{flex:1;border:0;background:transparent;font:inherit;font-size:15px;font-weight:700;color:var(--color-fg-muted);padding:11px 12px;border-radius:10px;cursor:pointer}
+.tz-navbtn[aria-pressed="true"]{background:#006233;color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tz-report{display:none}
+.tz.tz-reportmode>*:not(#menu):not(#report){display:none}
+.tz.tz-reportmode>#report{display:flex;flex-direction:column;gap:16px}
+.tz-reportbar{background:var(--color-panel);border-radius:var(--tz-r);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.tz-rguide{margin:0;font-size:14px;line-height:1.6}
+.tz-rguide b{color:#006233}
+.tz-rinputs{display:flex;flex-wrap:wrap;gap:12px}
+.tz-rinputs label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--color-fg-muted);font-weight:600}
+.tz-rinput{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--tz-line);background:var(--color-bg);color:var(--color-fg);min-width:160px}
+.tz-rnote{margin:0;font-size:12px;color:var(--color-fg-muted)}
+.tz-rpub{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tz-pubbtn{border:0;background:#006233;color:#fff;font:inherit;font-size:16px;font-weight:700;padding:13px 22px;border-radius:12px;cursor:pointer;min-height:46px;box-shadow:0 2px 8px rgba(0,98,51,.25)}
+.tz-pubbtn:hover{background:#004d28}
+.tz-pubbtn:focus-visible{outline:3px solid #2f7cf6;outline-offset:2px}
+.tz-pubbtn[aria-busy="true"]{opacity:.6;cursor:wait}
+.tz-pubmsg{font-size:14px;font-weight:600;color:var(--color-fg-muted)}
+.tz-paper{background:#fff;color:#191f28;border-radius:var(--tz-r);padding:28px 24px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.tz-rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:3px solid #006233;padding-bottom:14px}
+.tz-rkicker{margin:0 0 6px;font-size:13px;font-weight:700;color:#006233}
+.tz-rtitle{margin:0;font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1.35;color:#191f28}
+.tz-rmeta{font-size:13px;color:#4e5968;text-align:right;line-height:1.6}
+.tz-rto{margin:14px 0 0;font-size:15px;font-weight:600;color:#191f28;min-height:1px}
+.tz-rtw{overflow-x:auto;margin-top:14px}
+.tz-rtable{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums;color:#191f28}
+.tz-rtable th{background:#f2f4f6;color:#4e5968;font-weight:700;padding:8px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #d1d6db}
+.tz-rtable td{padding:7px 6px;text-align:right;white-space:nowrap;border-bottom:1px solid #eceff2}
+.tz-rtable th:nth-child(-n+2),.tz-rtable td:nth-child(-n+2){text-align:left}
+.tz-rtable td:first-child{font-weight:600}
+.tz-rtable tr:nth-child(even) td{background:#fafbfc}
+.tz-rtable .tz-up{color:#e42939}.tz-rtable .tz-down{color:#1b64da}
+.tz-rperiod{display:flex;flex-direction:column;gap:6px}
+.tz-rplabel{font-size:13px;font-weight:700;color:var(--color-fg-muted)}
+.tz-rchips{margin-top:0;flex-wrap:wrap}
+.tz-rchips button[aria-pressed="true"]{background:#006233;color:#fff}
+.tz-rbasis{display:block;font-size:17px;font-weight:700;color:#006233;margin-top:4px}
+.tz-rbasis:empty{display:none}
+.tz-rpick{display:flex;flex-direction:column;gap:10px}
+.tz-rpicktop{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#006233;min-height:32px}
+.tz-rgroup{background:var(--color-bg);border-radius:14px;padding:12px 14px}
+.tz-rghead{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.tz-rghead b{font-size:14px;font-weight:800;color:var(--color-fg)}
+.tz-rghead small{font-size:12px;color:var(--color-fg-muted);font-weight:600}
+.tz-rgchips{display:flex;flex-wrap:wrap;gap:6px}
+.tz-rpick button{border:1px solid var(--tz-line);background:var(--color-bg);color:var(--color-fg);font:inherit;font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;cursor:pointer;text-align:left}
+.tz-rpick button[aria-pressed="true"]{background:#006233;border-color:#006233;color:#fff}
+.tz-rpick button.tz-rclear{background:transparent;color:var(--color-fg-muted);border-style:dashed}
+.tz-rsec{margin:22px 0 8px;font-size:17px;font-weight:800;color:#191f28;letter-spacing:-0.02em}
+.tz-rsec small{font-size:12px;font-weight:600;color:#4e5968}
+.tz-rsel:empty,.tz-rfivewrap:empty{display:none}
+.tz-rf{border:1px solid #e5e8eb;border-radius:14px;padding:16px 18px;margin-top:10px;break-inside:avoid}
+.tz-rfname{font-size:16px;font-weight:800;color:#191f28;margin:0 0 8px}
+.tz-rfchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tz-rfchips span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:#f2f4f6;color:#333d4b}
+.tz-rfchips em{font-style:normal;color:#6b7684;font-weight:500;margin-right:3px}
+.tz-rfret{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.tz-rfret th{background:#f2f4f6;color:#4e5968;font-weight:700;padding:6px 4px;text-align:center}
+.tz-rfret td{padding:7px 4px;text-align:center;font-weight:700;border-bottom:1px solid #eceff2}
+.tz-rfret .tz-up{color:#e42939}.tz-rfret .tz-down{color:#1b64da}
+.tz-rflab{font-size:12.5px;font-weight:800;color:#006233;margin:8px 0 4px}
+.tz-rfdesc{margin:0;font-size:13px;line-height:1.65;color:#333d4b;word-break:keep-all;overflow-wrap:anywhere}
+.tz-rfhold{margin:0;font-size:12.5px;line-height:1.7;color:#333d4b}
+.tz-rfive{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tz-rfive>div{border:1px solid #e5e8eb;border-radius:14px;padding:12px 14px;break-inside:avoid}
+.tz-rfive h4{margin:0 0 6px;font-size:14px;font-weight:800}
+.tz-rfive h4.tz-up{color:#e42939}.tz-rfive h4.tz-down{color:#1b64da}
+.tz-rfive table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums;color:#191f28}
+.tz-rfive td{padding:6px 4px;border-bottom:1px solid #eceff2}
+.tz-rfive tr:last-child td{border-bottom:0}
+.tz-rfive td:first-child{width:24px;color:#6b7684;font-weight:700}
+.tz-rfive td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.tz-rfive .tz-up{color:#e42939}.tz-rfive .tz-down{color:#1b64da}
+.tz-rsortrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tz-rdir{flex:0 0 auto;padding:3px}
+.tz-rdir button{padding:7px 12px;font-size:13px}
+.tz-rtable th.tz-rsorted{background:#e6f2ec;color:#006233}
+.tz-rtable td.tz-rsorted{font-weight:800;background:#f3f9f6 !important}
+.tz-rdisc{margin:18px 0 0;padding:14px 16px 14px 30px;background:#f7f8fa;border-radius:12px;font-size:12px;line-height:1.7;color:#4e5968}
+/* ---- Professional pass ---- */
+.tz{--tz-g:#006233;--tz-gs:color-mix(in srgb,#006233 9%,transparent);--tz-r:14px;--tz-line:color-mix(in srgb,var(--color-fg) 10%,transparent);max-width:880px;gap:22px;padding:22px 20px 56px;letter-spacing:-0.015em}
+.tz-topnav{background:transparent;border:1px solid var(--tz-line);border-radius:12px;padding:3px}
+.tz-navbtn{font-size:14px;padding:10px 12px;border-radius:9px}
+.tz-navbtn[aria-pressed="true"]{background:var(--tz-g);box-shadow:none}
+.tz-pill{background:transparent;border:1px solid var(--tz-line);font-size:12px;padding:5px 11px;letter-spacing:0}
+.tz-pill i{background:var(--tz-g)}
+.tz-hero{border-top:3px solid var(--tz-g);padding-top:22px}
+.tz-eyebrow{font-size:clamp(24px,4.8vw,34px);margin:0 0 18px}
+.tz-hero h1{font-size:clamp(19px,3.6vw,24px);font-weight:600;color:var(--color-fg-muted);line-height:1.45}
+.tz-hero h1 .tz-fund{color:var(--color-fg);font-weight:800}
+.tz-heronum{font-size:clamp(42px,9vw,60px);margin-top:10px}
+.tz-asof{font-size:13px;border-top:1px solid var(--tz-line);padding-top:10px;margin-top:16px}
+.tz-seg{background:transparent;border-bottom:1px solid var(--tz-line);border-radius:0;padding:0;gap:0}
+.tz-seg button{border-radius:0;padding:12px 12px 11px;border-bottom:2px solid transparent;font-size:14px}
+.tz-seg button[aria-pressed="true"]{background:transparent;box-shadow:none;color:var(--tz-g);border-bottom-color:var(--tz-g);font-weight:800}
+.tz-rdir{border:1px solid var(--tz-line);border-radius:10px;padding:2px}
+.tz-rdir button{border-bottom:0;border-radius:8px}
+.tz-rdir button[aria-pressed="true"]{background:var(--tz-gs)}
+.tz-chips{margin-top:14px;gap:6px}
+.tz-chips button{background:transparent;border:1px solid var(--tz-line);font-size:13px;padding:7px 13px}
+.tz-chips button[aria-pressed="true"]{background:var(--tz-g);border-color:var(--tz-g);color:#fff}
+.tz-card,.tz-fivecard,.tz-list,.tz-more,.tz-reportbar{background:var(--color-bg);border:1px solid var(--tz-line);box-shadow:none;border-radius:var(--tz-r)}
+.tz-cards{gap:10px}
+.tz-card{padding:18px 20px}
+.tz-card h3,.tz-fivecard h3{font-size:12px;font-weight:700;color:var(--color-fg-muted);letter-spacing:.01em}
+.tz-card .tz-v{font-size:28px}
+.tz-card .tz-n{font-size:14px}
+.tz-sec h2{font-size:18px;font-weight:800;padding-left:10px;border-left:3px solid var(--tz-g);line-height:1.3}
+.tz-sec .tz-desc{font-size:13px;margin:6px 0 12px 13px}
+.tz-fivecard{padding:16px 16px 8px}
+.tz-fivecard h3.tz-up{color:var(--tz-up)}.tz-fivecard h3.tz-down{color:var(--tz-down)}
+.tz-fivetbl td{padding:10px 4px;font-size:14px}
+.tz-list{padding:0;overflow:hidden}
+.tz-row{border-radius:0;padding:13px 18px;border-bottom:1px solid var(--tz-line)}
+.tz-row:last-child{border-bottom:0}
+.tz-row[aria-expanded="true"]{background:var(--tz-gs)}
+.tz-rank.tz-top{color:var(--tz-g)}
+.tz-name{font-size:15px}
+.tz-sub{font-size:12px}
+.tz-bar{height:3px}
+.tz-ret{font-size:16px}
+.tz-detail>div{border:1px solid var(--tz-line)}
+.tz-detail>.tz-meta{border:0}
+.tz-detail .tz-info div{border:0}
+.tz-ichip{background:transparent;border:1px solid var(--tz-line);font-size:12px}
+.tz-more>summary{font-size:15px}
+.tz-table{font-size:12.5px}
+.tz-table thead th{position:sticky;top:0;background:var(--color-bg);font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--color-fg) 25%,transparent)}
+.tz-table tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--color-fg) 2.5%,transparent)}
+.tz-table tbody tr:hover td{background:var(--tz-gs)}
+.tz-reportbar{gap:14px}
+.tz-rgroup{border:1px solid var(--tz-line);background:transparent}
+.tz-rpick button{border-radius:8px}
+.tz-pubbtn{border-radius:10px;box-shadow:none}
+.tz-paper{border:1px solid #e5e8eb;box-shadow:none;border-radius:6px;padding:32px 30px}
+.tz-rtitle{font-size:23px}
+.tz-rtable th{background:#f4f6f5;border-bottom:1.5px solid #006233}
+.tz-notes{border-top:1px solid var(--tz-line);padding-top:16px;font-size:12.5px}
+/* ---- Fund compare ---- */
+.tz-compare{display:none}
+.tz.tz-comparemode>*:not(#menu):not(#compare){display:none}
+.tz.tz-comparemode>#compare{display:flex;flex-direction:column;gap:14px}
+.tz-cbar,.tz-ccard{border:1px solid var(--tz-line);border-radius:var(--tz-r);padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.tz-ctitle{margin:0;font-size:20px;font-weight:800;padding-left:10px;border-left:3px solid var(--tz-g);line-height:1.3}
+.tz-cguide{margin:0;font-size:13.5px;line-height:1.6;color:var(--color-fg-muted)}
+.tz-rpick button:disabled{opacity:.35;cursor:not-allowed}
+.tz-cempty{border:1px dashed var(--tz-line);border-radius:var(--tz-r);padding:36px 16px;text-align:center;font-size:14px;color:var(--color-fg-muted)}
+.tz-csec{margin:0;font-size:15px;font-weight:800}
+.tz-ctw{overflow-x:auto}
+.tz-ctable{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tz-ctable th,.tz-ctable td{padding:10px 8px;border-bottom:1px solid var(--tz-line);text-align:right;vertical-align:top}
+.tz-ctable thead th{font-size:13px;font-weight:800;color:var(--color-fg);text-align:right;line-height:1.35;overflow-wrap:anywhere;word-break:keep-all;border-bottom:1.5px solid var(--tz-g)}
+.tz-ctable th:first-child{width:84px;text-align:left;color:var(--color-fg-muted);font-weight:600}
+.tz-ctable td{font-weight:700;white-space:nowrap}
+.tz-ctable td.tz-cbest{background:var(--tz-gs);box-shadow:inset 3px 0 0 var(--tz-g)}
+.tz-ctable tr.tz-cinfo td{font-weight:500;font-size:12.5px;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;color:var(--color-fg)}
+.tz-cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tz-ccol{min-width:0}
+.tz-cname{margin:0 0 8px;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.tz-cstack{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--tz-line);margin-bottom:10px}
+.tz-chold{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.tz-chold li{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:baseline}
+.tz-chold span{overflow-wrap:anywhere}
+.tz-chold em{font-style:normal;font-weight:700;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.tz-cdesc{margin:0;font-size:13px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.tz-cnone{margin:0;font-size:13px;color:var(--color-fg-muted)}
+/* ---- Phones ---- */
+@media (max-width:600px){
+  .tz{padding:14px 12px 40px;gap:18px}
+  .tz-topnav{position:sticky;top:0;z-index:5;background:var(--color-bg)}
+  .tz-navbtn{font-size:13px;padding:10px 4px;min-height:44px;line-height:1.25}
+  .tz-hero{padding-top:16px}
+  .tz-eyebrow{font-size:22px;margin-bottom:12px}
+  .tz-hero h1{font-size:17px}
+  .tz-heronum{font-size:40px}
+  .tz-seg button{padding:12px 10px 11px;font-size:13.5px}
+  .tz-chips{flex-wrap:nowrap}
+  .tz-chips button{min-height:38px}
+  .tz-cards{grid-template-columns:1fr 1fr}
+  .tz-cards>.tz-card:last-child{grid-column:1/-1}
+  .tz-card{padding:14px}
+  .tz-card .tz-v{font-size:22px}
+  .tz-card .tz-n{font-size:13px}
+  .tz-five{grid-template-columns:1fr}
+  .tz-fivetbl td{font-size:13.5px;padding:9px 3px}
+  .tz-row{grid-template-columns:24px 1fr auto;gap:10px;padding:12px 12px}
+  .tz-name{font-size:14px}
+  .tz-ret{font-size:15px}
+  .tz-detail{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .tz-detail>div{padding:8px 2px}
+  .tz-detail small{font-size:11px}
+  .tz-detail b{font-size:12.5px}
+  .tz-detail .tz-info{padding:12px}
+  .tz-detail .tz-info .tz-holdrow{font-size:13px}
+  .tz-idesc{font-size:13.5px}
+  .tz-more>summary{padding:16px}
+  .tz-tw{padding:0 4px 10px}
+  .tz-reportbar,.tz-cbar,.tz-ccard{padding:14px}
+  .tz-rgroup{padding:10px}
+  .tz-rpick button{font-size:12.5px;padding:8px 10px;min-height:36px}
+  .tz-rinput{min-width:0;width:100%}
+  .tz-rinputs label{flex:1 1 140px}
+  .tz-pubbtn{width:100%}
+  .tz-paper{padding:18px 14px}
+  .tz-rtitle{font-size:19px}
+  .tz-rmeta{text-align:left}
+  .tz-rfret{font-size:11px}
+  .tz-rfret th,.tz-rfret td{padding:5px 1px}
+  .tz-ctable{font-size:12px}
+  .tz-ctable th,.tz-ctable td{padding:9px 4px}
+  .tz-ctable th:first-child{width:62px}
+  .tz-ctable thead th{font-size:12px}
+  .tz-cgrid{grid-template-columns:1fr}
+}
+@media print{
+  .tz{max-width:none;padding:0}
+  .tz>*:not(#report){display:none !important}
+  .tz>#report{display:block !important}
+  .tz-reportbar{display:none !important}
+  .tz-paper{box-shadow:none;border-radius:0;padding:12px 4px}
+  .tz-rtw{overflow:visible}
+}
+@media (prefers-reduced-motion: no-preference){
+  .tz-bar span{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+}
+</style>
+
+<div class="tz" lang="ko">
+  <nav class="tz-topnav" id="menu" aria-label="메뉴">
+    <button type="button" class="tz-navbtn" data-view="main" aria-pressed="true">펀드 수익률</button>
+    <button type="button" class="tz-navbtn" data-view="compare" aria-pressed="false">펀드 비교</button>
+    <button type="button" class="tz-navbtn" data-view="report" aria-pressed="false">고객용 리포트 PDF</button>
+  </nav>
+
+  <section class="tz-compare" id="compare">
+    <div class="tz-cbar">
+      <h2 class="tz-ctitle">펀드 비교</h2>
+      <p class="tz-cguide">비교할 펀드를 2~3개 골라주세요. 기간별 수익률, 펀드 정보, 보유 자산 구성을 나란히 보여드려요. 기간마다 가장 높은 수익률은 초록 배경으로 표시돼요.</p>
+      <div class="tz-rpick tz-cpick" data-draw="cpick"></div>
+    </div>
+    <div class="tz-cres" data-draw="cmp"></div>
+  </section>
+
+  <section class="tz-report" id="report">
+    <div class="tz-reportbar">
+      <div class="tz-rpub">
+        <button type="button" class="tz-pubbtn" id="rPublish">리포트 PDF 발행</button>
+        <span class="tz-pubmsg" data-draw="rpubMsg" aria-live="polite"></span>
+      </div>
+      <p class="tz-rguide">정렬 기준과 고객명·담당자를 정한 뒤 <b>리포트 PDF 발행</b>을 누르면 아래 리포트가 PDF 파일로 저장돼요. 바로 저장이 안 되면 브라우저의 <b>인쇄</b> → <b>PDF로 저장</b>을 이용해 주세요.</p>
+      <div class="tz-rperiod">
+        <span class="tz-rplabel">정렬 기준 (표에는 모든 기간이 나오고, 고른 기간 순서대로 펀드가 정렬돼요)</span>
+        <div class="tz-rsortrow">
+          <div class="tz-chips tz-rchips" role="group" aria-label="리포트 정렬 기준 기간">
+            <button type="button" data-rsort="m1" aria-pressed="false">1개월</button>
+            <button type="button" data-rsort="m3" aria-pressed="false">3개월</button>
+            <button type="button" data-rsort="m6" aria-pressed="false">6개월</button>
+            <button type="button" data-rsort="y1" aria-pressed="true">1년</button>
+            <button type="button" data-rsort="y3" aria-pressed="false">3년</button>
+            <button type="button" data-rsort="y5" aria-pressed="false">5년</button>
+            <button type="button" data-rsort="ytd" aria-pressed="false">연초후</button>
+            <button type="button" data-rsort="cum" aria-pressed="false">누적</button>
+          </div>
+          <div class="tz-seg tz-rdir" role="group" aria-label="정렬 방향">
+            <button type="button" data-rdir="desc" aria-pressed="true">높은 순</button>
+            <button type="button" data-rdir="asc" aria-pressed="false">낮은 순</button>
+          </div>
+        </div>
+      </div>
+      <div class="tz-rperiod">
+        <span class="tz-rplabel">고객 선택 펀드 (누른 펀드의 설명이 리포트 맨 위에 들어가요 · 여러 개 선택 가능)</span>
+        <div class="tz-rpick" data-draw="rpick"></div>
+      </div>
+      <div class="tz-rinputs">
+        <label>고객명 <input type="text" id="rCust" class="tz-rinput" placeholder="예: 홍길동" autocomplete="off"></label>
+        <label>담당자 <input type="text" id="rAgent" class="tz-rinput" placeholder="예: 김카디" autocomplete="off"></label>
+      </div>
+      <p class="tz-rnote">입력한 이름은 이 화면에만 표시되고 어디에도 저장되거나 전송되지 않아요. 정렬 기준으로 고른 기간 열은 표에서 초록색으로 강조돼요.</p>
+    </div>
+    <div class="tz-paper">
+      <div class="tz-rhead">
+        <div>
+          <p class="tz-rkicker">고객 안내용 참고자료</p>
+          <h2 class="tz-rtitle">시그니처 ETF변액 연금·저축 2.0<br>펀드별 수익률 안내<span class="tz-rbasis" data-draw="rbasis"></span></h2>
+        </div>
+        <div class="tz-rmeta">공시 기준일 2026.12.04<br>작성일 <span data-draw="rdate">—</span><br>수익률 단위 %</div>
+      </div>
+      <p class="tz-rto" data-draw="rto"></p>
+      <div class="tz-rsel" data-draw="rfunds"></div>
+      <div class="tz-rfivewrap" data-draw="rfive"></div>
+      <h3 class="tz-rsec">전체 펀드 수익률 <small>(단위 %)</small></h3>
+      <div class="tz-rtw">
+        <table class="tz-rtable">
+          <thead><tr>
+            <th data-field="fund">펀드명</th>
+            <th data-field="ftype">펀드유형</th>
+            <th data-field="m1">1개월</th>
+            <th data-field="m3">3개월</th>
+            <th data-field="m6">6개월</th>
+            <th data-field="y1">1년</th>
+            <th data-field="y3">3년</th>
+            <th data-field="y5">5년</th>
+            <th data-field="ytd">연초후</th>
+            <th data-field="cum">누적</th>
+            <th data-field="inception">설정일</th>
+          </tr></thead>
+          <tbody data-draw="reportRows"></tbody>
+        </table>
+      </div>
+      <ul class="tz-rdisc">
+        <li>본 자료는 보험회사 홈페이지 공시실(변액보험 특별계정현황)에 공시된 펀드 기준가 수익률을 정리한 참고자료이며, 상품설명서와 약관을 대신하지 않습니다.</li>
+        <li>수익률은 운용보수 등 비용을 차감한 특별계정 기준입니다. 고객님 계약의 적립금 수익률은 사업비·위험보험료 공제, 납입 시점, 펀드 변경 등에 따라 달라집니다.</li>
+        <li>변액보험은 실적배당형 상품으로 투자 결과에 따라 원금 손실이 발생할 수 있으며, 그 손실은 계약자에게 귀속됩니다.</li>
+        <li>과거 수익률은 미래 수익률을 보장하지 않습니다. 가입 전 상품설명서와 약관을 반드시 확인하시기 바랍니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <span class="tz-pill" id="badge"><i></i>사내 참고용</span>
+
+  <section class="tz-hero" id="hero">
+    <p class="tz-eyebrow">시그니처 ETF변액 연금·저축 2.0</p>
+    <h1><span data-draw="periodName">—</span> 수익률 1위는<br><span class="tz-fund" data-draw="bestName">—</span></h1>
+    <div class="tz-heronum" data-draw="bestVal">—</div>
+    <p class="tz-asof">공시 기준일 2026.12.04 · 비용 차감 후 특별계정 기준</p>
+  </section>
+
+  <section id="filters">
+    <div class="tz-seg" role="group" aria-label="수익률 기간">
+      <button type="button" data-period="m1" aria-pressed="false">1개월</button>
+      <button type="button" data-period="m3" aria-pressed="false">3개월</button>
+      <button type="button" data-period="m6" aria-pressed="false">6개월</button>
+      <button type="button" data-period="y1" aria-pressed="true">1년</button>
+      <button type="button" data-period="y3" aria-pressed="false">3년</button>
+      <button type="button" data-period="ytd" aria-pressed="false">연초후</button>
+      <button type="button" data-period="cum" aria-pressed="false">누적</button>
+    </div>
+    <div class="tz-chips" role="group" aria-label="펀드 유형">
+      <button type="button" data-cat="" aria-pressed="true">전체</button>
+      <button type="button" data-cat="국내주식" aria-pressed="false">국내주식</button>
+      <button type="button" data-cat="해외주식" aria-pressed="false">해외주식</button>
+      <button type="button" data-cat="테마·액티브" aria-pressed="false">테마·액티브</button>
+      <button type="button" data-cat="자산배분·혼합" aria-pressed="false">자산배분·혼합</button>
+      <button type="button" data-cat="채권·달러·MMF" aria-pressed="false">채권·달러·MMF</button>
+      <button type="button" data-cat="금·리츠" aria-pressed="false">금·리츠</button>
+    </div>
+  </section>
+
+  <div class="tz-cards" id="cards">
+    <div class="tz-card" id="best-card"><h3>가장 높은 펀드</h3><div data-draw="best">—</div></div>
+    <div class="tz-card" id="worst-card"><h3>가장 낮은 펀드</h3><div data-draw="worst">—</div></div>
+    <div class="tz-card" id="count-card"><h3>플러스 수익 펀드</h3><div data-draw="count">—</div></div>
+  </div>
+
+  <section class="tz-sec" id="top5">
+    <h2><span data-draw="periodName">—</span> BEST 5 · WORST 5</h2>
+    <p class="tz-desc">선택한 기간과 유형에서 수익률이 가장 높은 펀드와 낮은 펀드예요.</p>
+    <div class="tz-five">
+      <div class="tz-fivecard" id="best5-card">
+        <h3 class="tz-up">BEST 5</h3>
+        <table class="tz-fivetbl">
+          <thead><tr><th>순위</th><th>펀드명</th><th>수익률</th></tr></thead>
+          <tbody data-draw="best5"></tbody>
+        </table>
+      </div>
+      <div class="tz-fivecard" id="worst5-card">
+        <h3 class="tz-down">WORST 5</h3>
+        <table class="tz-fivetbl">
+          <thead><tr><th>순위</th><th>펀드명</th><th>수익률</th></tr></thead>
+          <tbody data-draw="worst5"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tz-sec" id="ranking">
+    <h2>수익률 순위</h2>
+    <p class="tz-desc">펀드를 누르면 기간별 수익률과 투자대상·운용방침 설명을 볼 수 있어요.</p>
+    <div class="tz-list" data-draw="list"></div>
+  </section>
+
+  <details class="tz-more" id="table">
+    <summary>전체 수익률 표 보기 (단위: %)</summary>
+    <div class="tz-tw">
+      <p class="tz-sorthint">열 제목을 누르면 높은 순 ▼, 한 번 더 누르면 낮은 순 ▲으로 정렬돼요.</p>
+      <table class="tz-table">
+        <thead><tr>
+          <th data-field="fund">펀드명</th>
+          <th data-field="category">유형</th>
+          <th data-field="m1">1개월</th>
+          <th data-field="m3">3개월</th>
+          <th data-field="m6">6개월</th>
+          <th data-field="y1">1년</th>
+          <th data-field="y3">3년</th>
+          <th data-field="y5">5년</th>
+          <th data-field="ytd">연초후</th>
+          <th data-field="cum">누적</th>
+          <th data-field="inception">설정일</th>
+        </tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <section class="tz-notes" id="notes">
+    <ul>
+      <li>출처: 회사 홈페이지 공시실 › 변액보험공시실 › 특별계정현황 (시그니처 ETF변액연금보험 2.0 / 저축보험 2.0, 기준일 2026.12.04). 두 상품은 같은 46개 펀드에 투자합니다.</li>
+      <li>실시간 연동이 아니라 공시된 기준가를 옮겨 둔 화면입니다. 최신 수치는 공시실에서 확인하세요.</li>
+      <li>수익률은 운용수수료 등 비용을 뺀 특별계정 기준이며, 고객 계약의 납입보험료 대비 수익률은 사업비 공제와 납입 시점에 따라 다릅니다.</li>
+      <li>펀드별 펀드유형·자산편입비·투자대상 설명은 같은 공시실의 펀드설명을 그대로 옮겼습니다. "추종 지수"는 그 설명에 지수 이름이 적힌 펀드에만 표시합니다.</li>
+      <li>보유 자산 구성은 공시실 › 자산운용보고서 › 2026년 3분기 보고서(2026.09.30 기준)의 "투자대상 상위 10종목"입니다. 예금은 "현금·예금"으로 합쳤고, 합계가 100%가 되도록 표에 없는 나머지를 "기타 자산"(상위 10종목이 꽉 찬 펀드는 "상위 10종목 외 기타")으로 계산해 넣었습니다. 분기마다 바뀝니다. 해외 ETF 이름은 보고서에 적힌 그대로(일부 잘린 이름 포함) 옮겼습니다.</li>
+      <li>목록의 유형 칩(국내주식, 해외주식 등)은 펀드명을 기준으로 정리한 참고용 분류입니다.</li>
+      <li>변액보험은 원금 손실이 생길 수 있으며, 과거 수익률이 미래 수익을 보장하지 않습니다.</li>
+    </ul>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>window.TZ_FUNDS = [{"fund": "채권ETF재간접형", "category": "채권·달러·MMF", "m1": 0.37, "m3": 2.74, "m6": 1.92, "y1": -0.92, "y3": 6.02, "y5": 4.22, "cum": 10.29, "ytd": -1.51, "inception": "2017-05-08", "ftype": "채권형", "alloc": "채권60~100", "index": "", "desc": "국내채권과 관련된 지수를 추종하는 채권ETF에 순자산의 60%이상을 투자함을 원칙으로 하고 채권에의 투자는 순자산의 40%이하로 하며 나머지는 유동성확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 종합채권(AA-이상)액티브~91.57;현금·예금~8.41;기타 자산~0.02"}, {"fund": "글로벌바이오헬스ETF재간접형", "category": "해외주식", "m1": -1.18, "m3": 2.3, "m6": 6.91, "y1": 6.75, "y3": 42.73, "y5": 54.39, "cum": 70.17, "ytd": 8.03, "inception": "2021-01-07", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "바이오/헬스케어섹터 등에 투자하는 집합투자증권(ETF 포함) 또는 글로벌주식에 60% 이상 투자하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "VANGUARD HEALTH CARE ETF~91.79;현금·예금~8.21"}, {"fund": "인도이머징주식ETF재간접형", "category": "해외주식", "m1": 6.62, "m3": 2.07, "m6": -3.85, "y1": -8.72, "y3": 11.23, "y5": -16.85, "cum": -6.68, "ytd": -7.76, "inception": "2017-05-12", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "이머징 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 인도Nifty50~72.65;KODEX MSCI EM선물(H)~19.24;현금·예금~7.12;기타 자산~0.99"}, {"fund": "글로벌배당ETF재간접형", "category": "해외주식", "m1": -1.4, "m3": 1.51, "m6": 11.54, "y1": 29.35, "y3": 72.43, "y5": 63.66, "cum": 167.41, "ytd": 26.95, "inception": "2013-10-15", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "국내 및 해외 주식, 이와 관련된 파생상품, 국내 및 해외 주식에 60%이상 투자하는 주식형 수익증권 또는 상장지수집합투자기구(ETF) (이하 \"주식 등\"이라 한다)에 자산총액의 60%이상을 투자하고, 나머지는 국내 및 해외 부동산에 투자하는 수익증권 및 기타 수익증권, 대출 및 장내 및 장외 파생상품, 상장지수집합투자기구(ETF), 유동성 자산 등에 투자합니다. 다만, \"주식 등\"에의 투자는 글로벌 배당 주식(ETF 포함)을 위주로 합니다.", "holdings": "iShares US Dividend and Buybac~88.13;현금·예금~7.72;선물위탁증거금~3.99;기타 자산~0.16"}, {"fund": "국내채권ETF재간접형", "category": "채권·달러·MMF", "m1": 0.24, "m3": 1.19, "m6": 1.9, "y1": 1.48, "y3": 7.05, "y5": 7.99, "cum": 7.82, "ytd": 1.08, "inception": "2020-01-02", "ftype": "채권형", "alloc": "채권60~100", "index": "", "desc": "국내채권과 관련된 지수를 추종하는 상장지수펀드(ETF)에 주로 투자하는 재간접형 펀드입니다.", "holdings": "KODEX 국고채3년~92.04;현금·예금~7.85;기타 자산~0.11"}, {"fund": "타겟채권ETF재간접형", "category": "채권·달러·MMF", "m1": 0.31, "m3": 0.74, "m6": 1.54, "y1": 2.59, "y3": 9.08, "y5": 10.23, "cum": 61.69, "ytd": 2.45, "inception": "2005-08-09", "ftype": "채권형", "alloc": "채권0~95", "index": "", "desc": "채권[전환사채, 교환사채, 신주인수권부사채 등 주식관련사채, 사모사채 및 자산유동화증권(후순위채권 포함)을 포함하며, 중·장기채에 주로 투자], 대출, 채권형펀드 및 채권관련 파생상품 등에 순자산(NAV)의 95% 이내로 투자하고 나머지는 유동성 확보를 위하여 유동성자산 등에 투자합니다.", "holdings": "SOL 27-12 회사채(AA-이상)액티브~63.46;현금·예금~36.36;기타 자산~0.18"}, {"fund": "MMF재간접형", "category": "채권·달러·MMF", "m1": 0.25, "m3": 0.73, "m6": 1.38, "y1": 2.58, "y3": 8.66, "y5": 14.25, "cum": 45.92, "ytd": 2.41, "inception": "2008-04-07", "ftype": "채권형", "alloc": "채권50~95", "index": "", "desc": "집합투자증권[국내 단기채권 및 현금성 자산(회사채, 기업어음, 양도성예금증서 등 포함)등에 주로 투자하는 MMF형 펀드]에 순자산(NAV)의 50% 이상 95% 이내로 투자하고, 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "삼성클린MMF법인1호_C~92.68;현금·예금~7.32"}, {"fund": "TRF3070ETF재간접형", "category": "자산배분·혼합", "m1": -0.77, "m3": -0.15, "m6": -3.36, "y1": -0.86, "y3": 20.72, "y5": 20.67, "cum": 32.4, "ytd": -1.02, "inception": "2019-11-01", "ftype": "채권혼합형", "alloc": "수익증권60~100", "index": "", "desc": "국내채권 및 선진국 주식에 투자하는 상장지수펀드(ETF)에 주로 투자하는 재간접형 펀드입니다.", "holdings": "KODEX TRF3070~92.88;현금·예금~6.81;기타 자산~0.31"}, {"fund": "달러ETF재간접형", "category": "채권·달러·MMF", "m1": -0.97, "m3": -1.83, "m6": -10.68, "y1": -6.91, "y3": 11.7, "y5": 28.25, "cum": 37.78, "ytd": -5.02, "inception": "2017-05-08", "ftype": "해외혼합형", "alloc": "주식60~100", "index": "", "desc": "미국 달러와 관련된 지수를 추종하는 주식에 순자산의 60%이상 투자함을 원칙으로 하고 채권에의 투자는 순자산의 40%이하로 하며 나머지는 유동성확보를 위하여 유동성자산에 투자합니다.", "holdings": "KODEX 미국달러선물~91.72;현금·예금~7.78;기타 자산~0.50"}, {"fund": "리츠ETF재간접형", "category": "금·리츠", "m1": -0.43, "m3": -2.29, "m6": 1.72, "y1": 3.35, "y3": 19.58, "y5": -5.41, "cum": 31.85, "ytd": 4.14, "inception": "2017-05-12", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "미국 리츠 관련 지수를 추종하는 상장지수펀드(ETF)에 순자산의 60%이상 투자함을 원칙으로 하고 채권에의 투자는 순자산의 40%이하로 하며 나머지는 유동성확보를 위하여 유동성자산에 투자합니다.", "holdings": "TIGER 미국MSCI리츠(합성 H)~61.34;TIGER 리츠부동산인프라~26.37;현금·예금~11.83;기타 자산~0.46"}, {"fund": "글로벌채권ETF재간접형", "category": "채권·달러·MMF", "m1": -2.0, "m3": -3.29, "m6": -13.62, "y1": -10.76, "y3": 9.94, "y5": 7.84, "cum": 11.42, "ytd": -8.69, "inception": "2020-01-02", "ftype": "채권형", "alloc": "채권60~100", "index": "", "desc": "US 글로벌 채권과 관련된 지수를 추종하는 상장지수펀드(ETF)에 주로 투자하는 재간접형 펀드입니다.", "holdings": "ISHARES CORE U.S. AGGREGATE~92.47;현금·예금~7.53"}, {"fund": "미국주식ETF재간접형", "category": "해외주식", "m1": -1.77, "m3": -3.6, "m6": -3.04, "y1": 5.52, "y3": 45.44, "y5": 37.99, "cum": 148.92, "ytd": 4.51, "inception": "2017-05-08", "ftype": "주식형", "alloc": "주식60~100", "index": "S&P 500", "desc": "S&P 500 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 미국S&P500선물(H)~91.80;현금·예금~7.82;기타 자산~0.38"}, {"fund": "글로벌하이일드채권ETF재간접형", "category": "채권·달러·MMF", "m1": -1.69, "m3": -4.73, "m6": -14.06, "y1": -10.09, "y3": 17.72, "y5": 26.42, "cum": 43.13, "ytd": -8.18, "inception": "2019-02-11", "ftype": "채권형", "alloc": "채권60~100", "index": "", "desc": "글로벌 고수익 채권에 투자하는 상장지수펀드(ETF)에 주로 투자하는 재간접형 펀드입니다.", "holdings": "ISHARES IBOXX HIGH YIELD COR ETF~92.20;현금·예금~7.80"}, {"fund": "코스닥ETF재간접형", "category": "국내주식", "m1": 7.53, "m3": -5.25, "m6": -29.11, "y1": -21.62, "y3": -5.48, "y5": -16.73, "cum": -2.86, "ytd": -19.08, "inception": "2018-08-01", "ftype": "주식형", "alloc": "주식60~100", "index": "KOSDAQ 150", "desc": "KOSDAQ 150 index를 추종하는 주식(ETF) 또는 수익증권에 순자산(NAV)의 60%이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 코스닥150~91.73;현금·예금~8.27"}, {"fund": "미래모빌리티액티브ETF재간접형", "category": "테마·액티브", "m1": 1.6, "m3": -5.41, "m6": -28.03, "y1": 16.65, "y3": 73.98, "y5": 22.35, "cum": 25.87, "ytd": 13.41, "inception": "2021-08-05", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "미래차 또는 미래 운송과 교통시스템에 주로 관련된 주식 또는 수익증권(ETF)에 60%이상을 투자함을 원칙으로 하고 나머지는 유동성 확보를 위해 유동성 자산에 투자합니다.", "holdings": "KODEX 자율주행액티브~47.48;KODEX 테슬라밸류체인FactSet~43.85;현금·예금~8.64;기타 자산~0.03"}, {"fund": "뉴글로벌자산배분A형", "category": "자산배분·혼합", "m1": -1.68, "m3": -5.51, "m6": -11.57, "y1": 0.51, "y3": 31.93, "y5": 34.03, "cum": 217.49, "ytd": -0.11, "inception": "2006-07-03", "ftype": "주식형", "alloc": "주식 60%이상,채권 10%이상", "index": "", "desc": "국내외 간접투자증권에 순자산(NAV)의 50%이상 95% 이내로 투자하고 국내주식에의 투자는 순자산(NAV)의 40%이하, 국내외 채권에의 투자는 순자산(NAV)의 50%미만으로 하며, 나머지는 유동성자산 등에 투자합니다. 다만, 간접투자증권 중 국내외 주식 등에 투자하는 간접투자증권 및 국내주식 등에의 투자는 순자산(NAV)의 90%이하, 국내외 채권 등에 주로 투자하는 간접투자증권 및 국내외 채권[유동성자산 포함]에의 투자는 순자산(NAV)의 10%이상으로 합니다. 한편 투자대상 자산관련 선물 및 투자대상 외화자산의 표시 통화[간접투자증권의 기준가표시 주요통화 포함]에 대한 환율변동 위험을 헤지하기 위해 파생상품에 운용할 수 있으며, 파생상품 거래에 따른 위험평가액은 순자산(NAV)의 10% 이내로 합니다.", "holdings": "KODEX MSCI선진국~18.66;KODEX 종합채권(AA-이상)액티브~18.06;KODEX 미국나스닥100선물(H)~14.05;KODEX 미국S&P500선물(H)~10.84;KODEX 200~9.46;KODEX 골드선물(H)~6.09;KODEX 일본TOPIX100~3.61;KODEX 미국배당커버드콜액티브~2.64;KODEX 코스닥150~1.90;현금·예금~8.31;상위 10종목 외 기타~6.38"}, {"fund": "미국주식ETF재간접형2", "category": "해외주식", "m1": -2.89, "m3": -5.54, "m6": -14.02, "y1": -1.93, "y3": 59.45, "y5": 78.05, "cum": 186.27, "ytd": -0.91, "inception": "2018-08-06", "ftype": "주식형", "alloc": "주식60~100", "index": "S&P 500", "desc": "S&P 500 index를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "SPDR S&P500 ETF~91.17;현금·예금~8.64;기타 자산~0.19"}, {"fund": "나스닥ETF재간접", "category": "해외주식", "m1": -1.92, "m3": -5.7, "m6": -9.95, "y1": 4.04, "y3": 52.04, "y5": 42.67, "cum": 266.18, "ytd": 4.31, "inception": "2017-05-12", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "미국 나스닥 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 미국나스닥100선물(H)~92.63;현금·예금~6.69;기타 자산~0.68"}, {"fund": "이머징마켓채권ETF재간접형", "category": "채권·달러·MMF", "m1": -2.95, "m3": -5.84, "m6": -16.02, "y1": -12.47, "y3": 15.48, "y5": 10.1, "cum": 26.69, "ytd": -10.73, "inception": "2018-08-06", "ftype": "채권형", "alloc": "채권60~100", "index": "", "desc": "이머징 채권 관련 지수를 추종하는 상장지수펀드(ETF)에 60%이상 투자함을 원칙으로 하고 나머지는 유동성 확보를 위해 유동성 자산에 투자합니다.", "holdings": "ISHARES JP MORGAN USD EMERGI~90.90;현금·예금~9.10"}, {"fund": "글로벌우량주식ETF재간접형", "category": "해외주식", "m1": -3.07, "m3": -6.01, "m6": -13.26, "y1": -1.95, "y3": 56.39, "y5": 70.78, "cum": 194.81, "ytd": -1.49, "inception": "2017-05-12", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "글로벌 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX MSCI선진국~90.77;현금·예금~8.10;기타 자산~1.13"}, {"fund": "미국중소형주ETF재간접형", "category": "해외주식", "m1": -1.13, "m3": -6.16, "m6": -5.05, "y1": 8.78, "y3": 37.01, "y5": 8.9, "cum": 34.64, "ytd": 6.47, "inception": "2018-08-01", "ftype": "주식형", "alloc": "주식60~100", "index": "Russell 2000", "desc": "Russell 2000 index를 추종하는 주식(ETF) 또는 수익증권에 순자산(NAV)의 60%이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 미국러셀2000(H)~90.42;현금·예금~8.92;기타 자산~0.66"}, {"fund": "글로벌ESG주식ETF재간접형", "category": "해외주식", "m1": -4.87, "m3": -6.2, "m6": -13.3, "y1": 0.32, "y3": 40.53, "y5": 53.94, "cum": 267.4, "ytd": 0.66, "inception": "2009-11-25", "ftype": "주식형", "alloc": "주식50~95", "index": "", "desc": "집합투자증권[국내외 주식에 주로 투자하는 집합투자기구의 집합투자증권]에 순자산(NAV)의 50% 이상 95% 이내로 투자하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "ISHARES SUST MSCI USA SRI~71.87;ISHARES MSCI EUROPE SRI~20.04;현금·예금~8.09"}, {"fund": "일본주식ETF재간접", "category": "해외주식", "m1": -2.37, "m3": -6.6, "m6": -9.94, "y1": 4.81, "y3": 57.28, "y5": 64.22, "cum": 128.26, "ytd": 5.13, "inception": "2017-05-12", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "일본 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 일본TOPIX100~91.19;현금·예금~7.44;기타 자산~1.37"}, {"fund": "유럽주식ETF재간접형", "category": "해외주식", "m1": -3.0, "m3": -6.85, "m6": -13.17, "y1": -2.56, "y3": 46.57, "y5": 57.74, "cum": 191.13, "ytd": -3.52, "inception": "2014-05-19", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "국내 및 해외 주식, 이와 관련된 파생상품, 국내 및 해외 주식에 60% 이상 투자하는 주식형 수익증권, 상장지수집합투자기구(ETF) (이하 \"주식 등\"이라 한다)에 자산총액의 60% 이상을 투자하고, 나머지는 채권 및 채권형 펀드, 국내 및 해외 부동산에 투자하는 수익증권 및 기타 수익증권, 대출 및 장내 및 장외 파생상품, 상장지수집합투자기구(ETF), 유동성 자산 등에 투자합니다. 다만, \"주식등\"에의 투자는 유럽 주식시장을 추종하는 주식(ETF 포함)을 위주로 합니다.", "holdings": "Vanguard European ETF~91.49;현금·예금~8.51"}, {"fund": "글로벌멀티에셋EMP", "category": "자산배분·혼합", "m1": -2.91, "m3": -6.85, "m6": -15.53, "y1": -2.38, "y3": 37.16, "y5": 28.18, "cum": 109.27, "ytd": -2.56, "inception": "2008-04-07", "ftype": "해외혼합형", "alloc": "채권0~40", "index": "", "desc": "집합투자증권[글로벌 선진국 주식, 글로벌 선진국 채권, 글로벌 신흥시장 채권, 자산유동화 증권, 글로벌 통화에 주로 투자하는 집합투자기구의 집합투자증권]에 순자산(NAV)의 50% 이상 95% 이내로 투자하고, 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다. 한편 투자대상 외화집합투자증권 등의 외화자산에 대한 환율변동 위험을 헤지하기 위해 파생상품에 운용할 수 있습니다.", "holdings": "VANGUARD S&P 500 ETF~30.04;VANGUARD FTSE DEVELOPED ETF~17.26;ISHARES CORE MSCI EMERGING~10.14;TIGER 미국S&P500(H)~7.50;Invesco Nasdaq 100 ETF~6.61;FLEXSHARES GLOBAL UPSTREAM N~5.02;KODEX 미국종합채권ESG액티브(H)~4.85;VANGUARD TOT WORLD STK ETF~3.87;Vanguard Long-Term Treasury ET~3.50;현금·예금~4.91;상위 10종목 외 기타~6.30"}, {"fund": "친환경에너지액티브ETF재간접형", "category": "테마·액티브", "m1": 8.78, "m3": -7.9, "m6": -26.08, "y1": 13.32, "y3": 129.4, "y5": 146.95, "cum": 164.16, "ytd": 15.48, "inception": "2021-08-05", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "신재생에너지/친환경 산업과 관련된 주식 또는 수익증권(ETF)에 60%이상을 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 신재생에너지액티브~92.43;현금·예금~6.45;기타 자산~1.12"}, {"fund": "나스닥대형주ETF재간접형", "category": "해외주식", "m1": -3.34, "m3": -8.1, "m6": -20.48, "y1": -3.38, "y3": 64.76, "y5": 81.78, "cum": 281.74, "ytd": -1.37, "inception": "2019-02-07", "ftype": "주식형", "alloc": "주식60~100", "index": "Nasdaq 100", "desc": "Nasdaq 100 index를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "INVESCO QQQ TRUST~90.35;현금·예금~9.57;기타 자산~0.08"}, {"fund": "베트남아시아(일본제외)ETF재간접형", "category": "해외주식", "m1": -0.55, "m3": -8.44, "m6": -18.43, "y1": -11.22, "y3": 22.99, "y5": -18.76, "cum": 51.85, "ytd": -9.21, "inception": "2008-04-07", "ftype": "주식형", "alloc": "주식50~95", "index": "", "desc": "집합투자증권[베트남, 한국, 말레이시아, 싱가포르, 인도네시아, 태국, 필리핀의 기업 또는 기업수익의 상당부분이 베트남, 한국, 말레이시아, 싱가포르, 인도네시아, 태국, 필리핀 등에서 발생하는 기업이 발행하는 주식 및 주식관련 유가증권에 주로 투자하는 집합투자기구의 집합투자증권]에 순자산(NAV)의 50% 이상 95% 이내로 투자하고, 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "VanEck Vietnam ETF~39.54;ISHARES MSCI ALL COUNTRY ASI~31.45;KODEX 인도Nifty50~18.03;현금·예금~10.90;기타 자산~0.08"}, {"fund": "KOSPI200미국채혼합ETF재간접형", "category": "자산배분·혼합", "m1": -1.97, "m3": -8.85, "m6": -23.27, "y1": 9.53, "y3": 48.41, "y5": 36.32, "cum": 59.82, "ytd": 8.79, "inception": "2019-11-01", "ftype": "채권혼합형", "alloc": "수익증권60~100", "index": "KOSPI200 + 미국 채권", "desc": "미국 채권 및 KOSPI200 지수를 추종하는 주식에 투자하는 상장지수펀드(ETF)에 주로 투자하는 재간접형 펀드입니다.", "holdings": "KODEX 200미국채혼합50~89.76;현금·예금~10.10;기타 자산~0.14"}, {"fund": "액티브솔루션자산배분A형", "category": "자산배분·혼합", "m1": -1.02, "m3": -8.93, "m6": -20.57, "y1": 2.26, "y3": 55.54, "y5": 55.46, "cum": 234.43, "ytd": 2.22, "inception": "2006-07-03", "ftype": "주식형", "alloc": "주식60%이상,채권0~40%", "index": "", "desc": "국내외 간접투자증권에 순자산(NAV)의 50%이상 95% 이내로 투자하고 국내주식에의 투자는 순자산(NAV)의 50%미만, 국내외 채권에의 투자는 순자산(NAV)의 50%미만으로 하며, 나머지는 유동성자산 등에 투자합니다. 다만, 간접투자증권 중 국내외 주식 등에 투자하는 간접투자증권 및 국내주식에의 투자는 순자산(NAV)의 60%이상, 국내외 채권 등에 주로 투자하는 간접투자증권 및 국내외 채권[유동성자산 포함]에의 투자는 순자산(NAV)의 40%이하로 합니다. 한편 투자대상 외화자산의 표시 통화[간접투자증권의 기준가표시 주요통화 포함]에 대한 환율변동 위험을 헤지하기 위해 파생상품에 운용할 수 있으며, 파생상품 거래에 따른 위험평가액은 순자산(NAV)의 10% 이내로 합니다.", "holdings": "KODEX 미국S&P500테크놀로지~15.68;KODEX 신재생에너지액티브~15.59;KODEX 미국나스닥100선물(H)~14.06;KODEX MSCI선진국~7.79;KODEX 골드선물(H)~6.89;KODEX 자율주행액티브~6.31;KODEX 테슬라밸류체인FactSet~6.21;KODEX 미국S&P500헬스케어~4.38;KODEX 미국S&P500선물(H)~3.50;현금·예금~9.24;상위 10종목 외 기타~10.35"}, {"fund": "스마트베타자산배분A형", "category": "자산배분·혼합", "m1": -1.81, "m3": -9.26, "m6": -18.35, "y1": 14.56, "y3": 58.41, "y5": 62.81, "cum": 243.46, "ytd": 11.71, "inception": "2006-07-03", "ftype": "주식형", "alloc": "주식60%이상,채권20%이상", "index": "", "desc": "국내외 간접투자증권에 순자산(NAV)의 50%이상 95% 이내로 투자하고 국내주식에의 투자는 순자산(NAV)의 30%이하, 국내외 채권에의 투자는 순자산(NAV)의 50%미만으로 하며, 나머지는 유동성자산 등에 투자합니다. 다만, 간접투자증권 중 국내외 주식 등에 투자하는 간접투자증권 및 국내주식에의 투자는 순자산(NAV)의 75%이하, 국내외 채권 등에 주로 투자하는 간접투자증권 및 국내외 채권[유동성자산 포함]에의 투자는 순자산(NAV)의 20%이상으로 합니다. 한편 투자대상 외화자산의 표시 통화[간접투자증권의 기준가표시 주요통화 포함]에 대한 환율변동 위험을 헤지하기위해 파생상품에 운용할 수 있으며, 파생상품 거래에 따른 위험평가액은 순자산(NAV)의 10% 이내로 합니다.", "holdings": "KODEX 코스피100~18.84;KODEX 종합채권(AA-이상)액티브~18.47;KODEX 미국S&P500선물(H)~18.41;KODEX 모멘텀주~13.89;KODEX 미국나스닥100선물(H)~10.49;KODEX 골드선물(H)~5.63;KODEX 코리아밸류업~2.88;KODEX 성장주~1.45;KODEX 미국러셀2000(H)~0.72;현금·예금~8.42;상위 10종목 외 기타~0.80"}, {"fund": "중국본토주식ETF재간접II", "category": "해외주식", "m1": -0.13, "m3": -9.56, "m6": -22.33, "y1": -13.56, "y3": 29.47, "y5": 3.91, "cum": 20.41, "ytd": -13.15, "inception": "2020-01-02", "ftype": "주식형", "alloc": "주식60~100", "index": "중국 A50", "desc": "중국 A50 지수를 추종하는 주식 또는 수익증권(ETF)에 주로 투자하고, 나머지는 유동성 자산에 투자합니다.", "holdings": "A50 China Tracker~58.29;현금·예금~41.70;기타 자산~0.01"}, {"fund": "글로벌테마액티브ETF재간접형", "category": "테마·액티브", "m1": -2.78, "m3": -9.57, "m6": -27.14, "y1": -4.78, "y3": 33.53, "y5": 12.02, "cum": 6.94, "ytd": -4.14, "inception": "2021-08-05", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "시장대비 초과 성과를 추구하기 위해 주식 또는 수익증권(ETF)에 60% 이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 미국나스닥100~43.93;KODEX 미국AI광통신네트워크~15.04;KODEX 미국반도체~14.87;KODEX 미국AI전력핵심인프라~14.84;현금·예금~9.27;기타 자산~2.05"}, {"fund": "중국H주ETF재간접", "category": "해외주식", "m1": -5.66, "m3": -11.63, "m6": -21.44, "y1": -22.52, "y3": 38.6, "y5": 10.22, "cum": 4.28, "ytd": -19.83, "inception": "2017-05-12", "ftype": "주식형", "alloc": "60~100", "index": "", "desc": "중국 H 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 차이나H~64.76;현금·예금~34.85;기타 자산~0.39"}, {"fund": "중국본토주식ETF재간접형", "category": "해외주식", "m1": -0.21, "m3": -11.65, "m6": -23.92, "y1": -11.87, "y3": 32.58, "y5": -3.56, "cum": 49.09, "ytd": -12.45, "inception": "2018-08-01", "ftype": "주식형", "alloc": "60~100", "index": "CSI 300", "desc": "CSI 300 index를 추종하는 주식(ETF) 또는 수익증권에 순자산(NAV)의 60%이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 차이나CSI300~92.36;현금·예금~7.32;기타 자산~0.32"}, {"fund": "글로벌IT테크ETF재간접형", "category": "해외주식", "m1": -6.3, "m3": -11.76, "m6": -23.47, "y1": 3.62, "y3": 80.53, "y5": 100.66, "cum": 148.35, "ytd": 5.16, "inception": "2021-01-07", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "IT 섹터 등에 투자하는 집합투자증권(ETF 포함) 또는 글로벌주식에 60%이상 투자하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "VANGUARD INFO TECH ETF~80.22;iShares Robotics & Artificial~10.29;현금·예금~9.48;기타 자산~0.01"}, {"fund": "아시아주식ETF재간접형", "category": "해외주식", "m1": -3.6, "m3": -12.9, "m6": -24.64, "y1": 1.04, "y3": 58.1, "y5": 44.98, "cum": 82.33, "ytd": 1.86, "inception": "2018-08-10", "ftype": "주식형", "alloc": "주식60~100", "index": "MSCI AC Asia ex Japan", "desc": "MSCI AC Asia ex Japan index를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "ISHARES MSCI ALL COUNTRY ASI~92.09;현금·예금~7.91"}, {"fund": "섹터액티브ETF", "category": "테마·액티브", "m1": -1.23, "m3": -13.35, "m6": -33.78, "y1": 56.61, "y3": 162.46, "y5": 131.79, "cum": 169.98, "ytd": 48.61, "inception": "2011-04-18", "ftype": "주식형", "alloc": "주식50~100", "index": "KOSPI200·KOSPI 섹터", "desc": "주식[KOSPI200 INDEX를 추종하는 주식(ETF) 및 KOSPI의 개별 Sector를 추종하는 주식(ETF)에 주로 투자]에 순자산(NAV)의 50% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "KODEX 코스피100~44.85;KODEX 200~26.99;KODEX AI반도체핵심장비~3.11;KODEX 반도체~2.71;KODEX AI전력핵심설비~2.64;KODEX IT~2.53;KODEX 보험~2.46;KODEX 은행~1.91;KODEX 필수소비재~1.43;현금·예금~10.01;상위 10종목 외 기타~1.36"}, {"fund": "밸류ETF재간접형", "category": "국내주식", "m1": -0.67, "m3": -13.51, "m6": -32.2, "y1": 53.63, "y3": 141.7, "y5": 128.59, "cum": 109.24, "ytd": 44.55, "inception": "2017-05-08", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "밸류 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 코리아밸류업~90.64;현금·예금~9.24;기타 자산~0.12"}, {"fund": "퀄리티ETF재간접형", "category": "국내주식", "m1": -0.32, "m3": -13.57, "m6": -33.76, "y1": 47.97, "y3": 138.47, "y5": 92.57, "cum": 100.54, "ytd": 41.29, "inception": "2017-05-08", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "퀄리티 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 성장주~90.38;현금·예금~9.62"}, {"fund": "차이나주식ETF재간접형", "category": "해외주식", "m1": -4.89, "m3": -14.12, "m6": -23.29, "y1": -28.53, "y3": 19.23, "y5": -5.54, "cum": 4.36, "ytd": -26.36, "inception": "2018-08-06", "ftype": "주식형", "alloc": "주식60~100", "index": "MSCI China", "desc": "MSCI China index를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "ISHARES MSCI CHINA ETF~91.96;현금·예금~8.03;기타 자산~0.01"}, {"fund": "대형주ETF재간접형", "category": "국내주식", "m1": -2.72, "m3": -14.36, "m6": -36.21, "y1": 51.11, "y3": 158.28, "y5": 128.91, "cum": 205.86, "ytd": 42.53, "inception": "2017-05-08", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "국내 대형주 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 코스피100~88.67;현금·예금~11.33"}, {"fund": "KODEX200인덱스재간접형", "category": "국내주식", "m1": -2.21, "m3": -14.49, "m6": -35.02, "y1": 50.87, "y3": 158.8, "y5": 128.03, "cum": 248.64, "ytd": 42.98, "inception": "2011-04-20", "ftype": "주식형", "alloc": "50~100", "index": "KOSPI200", "desc": "주식[KOSPI200 INDEX를 추종하는 주식(ETF)에 주로 투자]에 순자산(NAV)의 50% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "KODEX 200~91.62;현금·예금~8.38"}, {"fund": "모멘텀ETF재간접형", "category": "국내주식", "m1": -2.31, "m3": -15.3, "m6": -35.09, "y1": 44.39, "y3": 191.36, "y5": 160.29, "cum": 255.18, "ytd": 38.2, "inception": "2017-05-08", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "모멘텀 주식 관련 지수를 추종하는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60% 이상 투자함을 원칙으로 하고 채권에의 투자는 순자산(NAV)의 40% 이하로 하며, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "KODEX 모멘텀주~88.78;현금·예금~11.22"}, {"fund": "골드ETF재간접형", "category": "금·리츠", "m1": -6.17, "m3": -16.3, "m6": -18.99, "y1": -14.93, "y3": 52.57, "y5": 62.74, "cum": 101.09, "ytd": -19.64, "inception": "2017-05-08", "ftype": "해외혼합형", "alloc": "주식60~100", "index": "", "desc": "금과 관련된 지수를 추종하는 주식(ETF)에 순자산의 60%이상을 투자함을 원칙으로 하고 채권에의 투자는 순자산의 40%이하로 하며 나머지는 유동성 확보를 위하여 유동성자산에 투자합니다.", "holdings": "KODEX 골드선물(H)~90.58;현금·예금~7.85;기타 자산~1.57"}, {"fund": "골드ETF재간접2", "category": "금·리츠", "m1": -7.86, "m3": -17.72, "m6": -27.18, "y1": -21.94, "y3": 64.69, "y5": 99.76, "cum": 161.17, "ytd": -25.2, "inception": "2019-02-11", "ftype": "주식형", "alloc": "주식60~100", "index": "", "desc": "금가격과 연동되는 주식 또는 수익증권(ETF)에 순자산(NAV)의 60%이상 투자함을 원칙으로 하고, 나머지는 유동성 확보를 위하여 유동성 자산에 투자합니다.", "holdings": "SPDR GOLD SHARES~90.55;현금·예금~9.44;기타 자산~0.01"}];</script>
+<script>
+var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년'],['y3','3년'],['y5','5년'],['ytd','연초후'],['cum','누적']];
+/* Tiny stand-in for the dashboard runtime: data + named drawings. */
+(function(){
+  var data = window.TZ_FUNDS;
+  var draws = {}, calcs = {};
+  function run(name){
+    var fn = draws[name]; if (!fn) return;
+    document.querySelectorAll('[data-draw="' + name + '"]').forEach(function(el){
+      try { fn(el); } catch (e) { console.error(name, e); }
+    });
+  }
+  window.dash = {
+    data: function(name){
+      if (name === 'funds') return {status: 'ok', data: data};
+      if (calcs[name]) return {status: 'ok', data: calcs[name]};
+      return {status: 'error', data: null};
+    },
+    draw: function(name, fn){ if (fn) draws[name] = fn; run(name); },
+    calc: function(name, spec){ calcs[name] = spec.fn(data); }
+  };
+})();
+
+(function(){
+  window.tzState = window.tzState || {period:'y1', cat:'', open:null};
+  window.tzPeriods = {m1:'1개월',m3:'3개월',m6:'6개월',y1:'1년',y3:'3년',y5:'5년',ytd:'연초 이후',cum:'누적'};
+  window.tzRows = function(){
+    const d = dash.data('funds');
+    if (d.status !== 'ok') return null;
+    const p = window.tzState.period, c = window.tzState.cat;
+    return d.data.filter(r => !c || r.category === c)
+      .map(r => Object.assign({}, r, {_v: +r[p]}))
+      .filter(r => r[p] !== null && r[p] !== '' && !isNaN(r._v))
+      .sort((a,b) => b._v - a._v);
+  };
+  window.tzPct = v => (v > 0 ? '+' : '') + d3.format(',.2f')(v) + '%';
+  window.tzCls = v => v > 0 ? 'tz-up' : (v < 0 ? 'tz-down' : '');
+  window.tzRedraw = () => ['periodName','bestName','bestVal','best','worst','count','best5','worst5','list','rows'].forEach(n => dash.draw(n));
+  document.querySelectorAll('[data-period]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-period') === window.tzState.period));
+    b.addEventListener('click', () => {
+      window.tzState.period = b.getAttribute('data-period'); window.tzState.open = null;
+      document.querySelectorAll('[data-period]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      window.tzRedraw();
+    });
+  });
+  document.querySelectorAll('[data-cat]').forEach(b => {
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === window.tzState.cat));
+    b.addEventListener('click', () => {
+      window.tzState.cat = b.getAttribute('data-cat'); window.tzState.open = null;
+      document.querySelectorAll('[data-cat]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      window.tzRedraw();
+    });
+  });
+  window.tzSort = window.tzSort || {key: null, dir: 'desc'};
+  document.querySelectorAll('.tz-table th[data-field]').forEach(th => {
+    th.tabIndex = 0;
+    th.setAttribute('aria-sort', 'none');
+    const go = () => {
+      const k = th.getAttribute('data-field');
+      const s = window.tzSort;
+      const isText = (k === 'fund' || k === 'category' || k === 'inception');
+      if (s.key === k) s.dir = s.dir === 'desc' ? 'asc' : 'desc'; else { s.key = k; s.dir = isText ? 'asc' : 'desc'; }
+      document.querySelectorAll('.tz-table th[data-field]').forEach(x => x.setAttribute('aria-sort', x === th ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none'));
+      dash.draw('rows');
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } });
+  });
+  document.querySelectorAll('.tz-navbtn').forEach(b => {
+    b.addEventListener('click', () => {
+      const view = b.getAttribute('data-view');
+      const rep = view === 'report';
+      document.querySelectorAll('.tz').forEach(w => { w.classList.toggle('tz-reportmode', rep); w.classList.toggle('tz-comparemode', view === 'compare'); });
+      document.querySelectorAll('.tz-navbtn').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (rep) { dash.draw('reportRows'); dash.draw('rdate'); dash.draw('rto'); }
+      window.scrollTo({top: 0});
+    });
+  });
+  if (!window.tzRep || !window.tzRep.key) window.tzRep = {key: 'y1', dir: 'desc'};
+  const applyRep = (init) => {
+    const s = window.tzRep;
+    document.querySelectorAll('[data-rsort]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-rsort') === s.key)));
+    document.querySelectorAll('[data-rdir]').forEach(x => x.setAttribute('aria-pressed', String(x.getAttribute('data-rdir') === s.dir)));
+    document.querySelectorAll('.tz-rtable th[data-field]').forEach(th => { th.classList.toggle('tz-rsorted', th.getAttribute('data-field') === s.key); });
+    if (!init) { dash.draw('reportRows'); dash.draw('rbasis'); dash.draw('rfive'); }
+  };
+  document.querySelectorAll('[data-rsort]').forEach(b => b.addEventListener('click', () => { window.tzRep.key = b.getAttribute('data-rsort'); applyRep(); }));
+  document.querySelectorAll('[data-rdir]').forEach(b => b.addEventListener('click', () => { window.tzRep.dir = b.getAttribute('data-rdir'); applyRep(); }));
+  applyRep(true);
+  document.querySelectorAll('#rCust, #rAgent').forEach(i => i.addEventListener('input', () => dash.draw('rto')));
+  window.tzPub = window.tzPub || {msg: '', busy: false};
+  const pubBtn = document.getElementById('rPublish');
+  if (pubBtn) pubBtn.addEventListener('click', async () => {
+    if (window.tzPub.busy) return;
+    const setMsg = m => { window.tzPub.msg = m; dash.draw('rpubMsg'); };
+    window.tzPub.busy = true; pubBtn.setAttribute('aria-busy', 'true');
+    const fallback = '브라우저 메뉴의 인쇄 → PDF로 저장을 이용해 주세요.';
+    try {
+      setMsg('PDF를 만드는 중이에요…');
+      if (!window.html2canvas || !window.jspdf) throw {code: 'lib'};
+      const paper = document.querySelector('#report .tz-paper');
+      const canvas = await window.html2canvas(paper, {
+        scale: 2, backgroundColor: '#ffffff', windowWidth: 1200, logging: false,
+        onclone: doc => {
+          const p = doc.querySelector('#report .tz-paper');
+          if (p) { p.style.width = '1100px'; p.style.maxWidth = 'none'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; }
+          doc.querySelectorAll('.tz-rtw').forEach(x => { x.style.overflow = 'visible'; });
+        }
+      });
+      const pdf = new window.jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4'});
+      const m = 10, pw = 297 - m * 2, ph = 210 - m * 2;
+      const pxPerMm = canvas.width / pw;
+      const sliceH = Math.floor(ph * pxPerMm);
+      let y = 0, first = true;
+      while (y < canvas.height) {
+        const h = Math.min(sliceH, canvas.height - y);
+        const c = document.createElement('canvas'); c.width = canvas.width; c.height = h;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, h);
+        ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+        if (!first) pdf.addPage();
+        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, pw, h / pxPerMm);
+        first = false; y += h;
+      }
+      const d = new Date();
+      const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+      const custEl = document.getElementById('rCust');
+      const cust = (custEl ? custEl.value.trim() : '').replace(/[\\/:*?"<>|]/g, '').slice(0, 30);
+      const filename = '시그니처ETF2.0_수익률리포트' + (cust ? '_' + cust + '님' : '') + '_' + ymd + '.pdf';
+      pdf.save(filename);
+      setMsg('발행 완료! PDF 파일을 저장했어요.');
+    } catch (e) {
+      const code = e && e.code;
+      if (code === 'lib') setMsg('PDF 도구를 불러오지 못했어요. ' + fallback);
+      else setMsg('PDF를 만들지 못했어요. ' + fallback);
+    } finally {
+      window.tzPub.busy = false; pubBtn.removeAttribute('aria-busy');
+    }
+  });
+})();
+
+function tzMark(){}
+function tzDone(){}
+
+dash.draw('periodName', el => { el.textContent = window.tzPeriods[window.tzState.period]; });
+
+dash.draw('bestName', el => {
+  const rows = window.tzRows();
+  el.textContent = rows && rows.length ? rows[0].fund : '—';
+});
+
+dash.draw('bestVal', el => {
+  const rows = window.tzRows();
+  el.replaceChildren();
+  if (!rows || !rows.length) { el.textContent = '—'; return; }
+  const r = rows[0];
+  const s = document.createElement('span');
+  s.className = window.tzCls(r._v); s.textContent = window.tzPct(r._v);
+  el.append(s);
+});
+
+function tzTile(el, pick){
+  const rows = window.tzRows();
+  el.replaceChildren();
+  if (!rows || !rows.length) { el.textContent = '—'; return; }
+  const r = pick(rows);
+  const v = document.createElement('div'); v.className = 'tz-v ' + window.tzCls(r._v);
+  v.textContent = window.tzPct(r._v);
+  const n = document.createElement('div'); n.className = 'tz-n'; n.textContent = r.fund;
+  el.append(v, n);
+}
+function tzFive(tb, worst){
+  const rows = window.tzRows();
+  tb.replaceChildren();
+  if (!rows || !rows.length) {
+    const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 3; td.style.textAlign = 'center'; td.style.color = 'var(--color-fg-muted)';
+    td.textContent = '이 유형에는 펀드가 없어요';
+    return;
+  }
+  const n = rows.length;
+  const pick = worst ? rows.slice(-5).reverse() : rows.slice(0, 5);
+  pick.forEach((r, i) => {
+    const tr = tb.insertRow();
+    const a = tr.insertCell(); a.textContent = worst ? (n - i) : (i + 1);
+    const b = tr.insertCell(); b.textContent = r.fund;
+    const c = tr.insertCell(); c.className = window.tzCls(r._v); c.textContent = window.tzPct(r._v);
+  });
+}
+dash.draw('best5', tb => tzFive(tb, false));
+dash.draw('worst5', tb => tzFive(tb, true));
+
+dash.draw('best', el => tzTile(el, rows => rows[0]));
+dash.draw('worst', el => tzTile(el, rows => rows[rows.length - 1]));
+
+dash.calc('positives', {
+  fn: (funds) => {
+    const rows = [];
+    const cats = [''].concat(Array.from(new Set(funds.map(f => f.category))));
+    ['m1','m3','m6','y1','y3','y5','ytd','cum'].forEach(p => cats.forEach(c => {
+      const sel = funds.filter(f => (!c || f.category === c) && f[p] !== null && f[p] !== '' && !isNaN(+f[p]));
+      rows.push({key: p + '|' + (c || '전체'), positive: sel.filter(f => +f[p] > 0).length, total: sel.length});
+    }));
+    return rows;
+  }
+});
+
+dash.draw('count', el => {
+  const d = dash.data('positives');
+  el.replaceChildren();
+  if (d.status !== 'ok' || !d.data) { el.textContent = '—'; return; }
+  const key = window.tzState.period + '|' + (window.tzState.cat || '전체');
+  const row = d.data.find(r => r.key === key);
+  if (!row) { el.textContent = '—'; return; }
+  const v = document.createElement('div'); v.className = 'tz-v';
+  const a = document.createElement('span'); a.textContent = row.positive;
+  const sep = document.createElement('span'); sep.style.color = 'var(--color-fg-muted)'; sep.style.fontSize = '20px'; sep.textContent = ' / ';
+  const b = document.createElement('span'); b.style.color = 'var(--color-fg-muted)'; b.style.fontSize = '20px'; b.textContent = row.total;
+  v.append(a, sep, b);
+  const n = document.createElement('div'); n.className = 'tz-n'; n.style.color = 'var(--color-fg-muted)'; n.style.fontWeight = '500'; n.textContent = '개 펀드가 플러스';
+  el.append(v, n);
+});
+
+function tzHoldItems(r){
+  const items = String(r.holdings || '').split(';').filter(Boolean).map(s => { const p = s.split('~'); return {n: p[0], w: +p[1]}; });
+  const pal = ['#006233','#2f7cf6','#f5a524','#e5484d','#8e4ec6','#12a594','#f76b15','#d6409f','#7c8a2e','#5b5bd6','#0b8ce9'];
+  let pi = 0;
+  items.forEach(it => { it.col = /현금·예금/.test(it.n) ? '#b0b8c1' : (/기타/.test(it.n) ? '#dde2e8' : (/증거금/.test(it.n) ? '#8b95a1' : pal[pi++ % pal.length])); });
+  return items;
+}
+
+dash.draw('list', el => {
+  const rows = window.tzRows();
+  el.replaceChildren();
+  if (!rows || !rows.length) { const e = document.createElement('div'); e.className = 'tz-empty'; e.textContent = '이 유형에는 펀드가 없어요'; el.append(e); return; }
+  const maxAbs = d3.max(rows, r => Math.abs(r._v)) || 1;
+  const reduce = !window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  rows.forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'tz-row'; row.setAttribute('role','button'); row.tabIndex = 0;
+    row.setAttribute('aria-expanded', String(window.tzState.open === r.fund));
+    const rk = document.createElement('div'); rk.className = 'tz-rank' + (i < 3 ? ' tz-top' : ''); rk.textContent = i + 1;
+    const mid = document.createElement('div');
+    const nm = document.createElement('div'); nm.className = 'tz-name'; nm.textContent = r.fund;
+    const sub = document.createElement('div'); sub.className = 'tz-sub'; sub.textContent = r.category;
+    const bar = document.createElement('div'); bar.className = 'tz-bar';
+    const fill = document.createElement('span'); fill.style.background = r._v >= 0 ? 'var(--tz-up)' : 'var(--tz-down)'; fill.style.opacity = '.75';
+    const w = Math.max(2, Math.abs(r._v) / maxAbs * 100) + '%';
+    if (reduce) fill.style.width = w; else { fill.style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = w; })); }
+    bar.append(fill); mid.append(nm, sub, bar);
+    const right = document.createElement('div');
+    const rv = document.createElement('div'); rv.className = 'tz-ret ' + window.tzCls(r._v); rv.textContent = window.tzPct(r._v);
+    right.append(rv);
+    row.append(rk, mid, right);
+    if (window.tzState.open === r.fund) {
+      const det = document.createElement('div'); det.className = 'tz-detail';
+      TZ_PCOLS.forEach(([k, lab]) => {
+        const box = document.createElement('div');
+        const sm = document.createElement('small'); sm.textContent = lab;
+        const b = document.createElement('b');
+        if (r[k] === null || r[k] === '') b.textContent = '-';
+        else { const v = +r[k]; b.className = window.tzCls(v); b.textContent = window.tzPct(v); }
+        box.append(sm, b); det.append(box);
+      });
+      const meta = document.createElement('div'); meta.className = 'tz-meta';
+      meta.textContent = '설정일 ' + r.inception;
+      det.append(meta);
+      const info = document.createElement('div'); info.className = 'tz-info';
+      const chips = document.createElement('div'); chips.className = 'tz-infochips';
+      [['펀드유형', r.ftype], ['자산편입비', r.alloc], ['추종 지수', r.index]].forEach(([lab, val]) => {
+        if (!val) return;
+        const c = document.createElement('span'); c.className = 'tz-ichip';
+        const l = document.createElement('em'); l.textContent = lab + ' ';
+        const v = document.createElement('span'); v.textContent = val;
+        c.append(l, v); chips.append(c);
+      });
+      const h = document.createElement('div'); h.className = 'tz-ihead'; h.textContent = '투자대상 · 운용방침';
+      const p2 = document.createElement('p'); p2.className = 'tz-idesc'; p2.textContent = r.desc || '공시된 설명이 없어요.';
+      const hh = document.createElement('div'); hh.className = 'tz-ihead'; hh.textContent = '보유 자산 구성 (2026.09.30 기준, 합계 100%)';
+      const hl = document.createElement('div'); hl.className = 'tz-hold';
+      const items = tzHoldItems(r);
+      if (!items.length) { const e = document.createElement('div'); e.className = 'tz-holdrow'; e.textContent = '공시된 보유 종목이 없어요.'; hl.append(e); }
+      else {
+        const stack = document.createElement('div'); stack.className = 'tz-stack';
+        const total = d3.sum(items, it => it.w) || 100;
+        items.forEach(it => { const seg = document.createElement('i'); seg.style.width = (it.w / total * 100) + '%'; seg.style.background = it.col; stack.append(seg); });
+        hl.append(stack);
+      }
+      items.forEach(it => {
+        const rowh = document.createElement('div'); rowh.className = 'tz-holdrow';
+        const nmh = document.createElement('span'); nmh.className = 'tz-holdn';
+        const dot = document.createElement('b'); dot.className = 'tz-dot'; dot.style.background = it.col;
+        nmh.append(dot, document.createTextNode(it.n));
+        const wv = document.createElement('span'); wv.className = 'tz-holdw'; wv.textContent = d3.format('.2f')(it.w) + '%';
+        rowh.append(nmh, wv); hl.append(rowh);
+      });
+      info.append(chips, hh, hl, h, p2); det.append(info);
+      info.addEventListener('click', ev => ev.stopPropagation());
+      row.append(det);
+    }
+    const toggle = () => { window.tzState.open = window.tzState.open === r.fund ? null : r.fund; dash.draw('list'); };
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(); } });
+    el.append(row);
+  });
+});
+
+dash.draw('rows', tb => {
+  const rows = window.tzRows();
+  tb.replaceChildren();
+  if (!rows) return;
+  const f2 = d3.format(',.2f');
+  const pct = new Set(['m1','m3','m6','y1','y3','y5','ytd','cum']);
+  const srt = window.tzSort;
+  if (srt && srt.key) {
+    const val = r => { const x = r[srt.key]; if (pct.has(srt.key)) return (x === null || x === '' || isNaN(+x)) ? null : +x; return x == null ? '' : String(x); };
+    rows.sort((a, b) => { const va = val(a), vb = val(b); if (va === null && vb === null) return 0; if (va === null) return 1; if (vb === null) return -1; const c = (typeof va === 'number') ? va - vb : String(va).localeCompare(String(vb), 'ko'); return srt.dir === 'asc' ? c : -c; });
+  }
+  rows.forEach(r => {
+    const tr = tb.insertRow();
+    ['fund','category','m1','m3','m6','y1','y3','y5','ytd','cum','inception'].forEach(c => {
+      const td = tr.insertCell(); const raw = r[c];
+      if (pct.has(c)) {
+        if (raw === null || raw === '') { td.textContent = '-'; return; }
+        const v = +raw; td.textContent = (v > 0 ? '+' : '') + f2(v) + '%'; td.className = window.tzCls(v);
+      } else td.textContent = raw == null ? '' : String(raw);
+    });
+  });
+});
+
+dash.draw('rdate', el => {
+  const d = new Date();
+  el.textContent = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+});
+
+dash.draw('rbasis', el => {
+  const s = (window.tzRep && window.tzRep.key) ? window.tzRep : {key: 'y1', dir: 'desc'};
+  el.textContent = '(' + window.tzPeriods[s.key] + ' 수익률 ' + (s.dir === 'asc' ? '낮은 순' : '높은 순') + ')';
+});
+
+window.tzRepPicked = window.tzRepPicked || [];
+
+function tzPicker(el, picked, opts){
+  const d = dash.data('funds');
+  el.replaceChildren();
+  const order = ['국내주식','해외주식','테마·액티브','자산배분·혼합','채권·달러·MMF','금·리츠'];
+  const cats = order.filter(c => d.data.some(r => r.category === c)).concat(Array.from(new Set(d.data.map(r => r.category))).filter(c => !order.includes(c)));
+  const full = opts.max && picked.length >= opts.max;
+  const top = document.createElement('div'); top.className = 'tz-rpicktop';
+  const cnt = document.createElement('span');
+  cnt.textContent = opts.max ? (picked.length + ' / ' + opts.max + '개 선택' + (full ? ' · 바꾸려면 선택한 펀드를 먼저 해제해 주세요' : '')) : (picked.length ? picked.length + '개 선택됨' : '선택한 펀드가 없어요');
+  top.append(cnt);
+  if (picked.length) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'tz-rclear'; c.textContent = '모두 해제';
+    c.addEventListener('click', () => { picked.length = 0; opts.redraw(); });
+    top.append(c);
+  }
+  el.append(top);
+  cats.forEach(cat => {
+    const funds = d.data.filter(r => r.category === cat);
+    const g = document.createElement('div'); g.className = 'tz-rgroup';
+    const h = document.createElement('div'); h.className = 'tz-rghead';
+    const n = funds.filter(r => picked.includes(r.fund)).length;
+    const t = document.createElement('b'); t.textContent = cat;
+    const s = document.createElement('small'); s.textContent = funds.length + '개' + (n ? ' · ' + n + '개 선택' : '');
+    h.append(t, s);
+    const list = document.createElement('div'); list.className = 'tz-rgchips';
+    funds.forEach(r => {
+      const on = picked.includes(r.fund);
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-pressed', String(on));
+      b.textContent = r.fund;
+      if (full && !on) b.disabled = true;
+      b.addEventListener('click', () => {
+        const i = picked.indexOf(r.fund);
+        if (i >= 0) picked.splice(i, 1); else if (!opts.max || picked.length < opts.max) picked.push(r.fund);
+        opts.redraw();
+      });
+      list.append(b);
+    });
+    g.append(h, list); el.append(g);
+  });
+}
+
+dash.draw('rpick', el => tzPicker(el, window.tzRepPicked, {redraw: () => { dash.draw('rpick'); dash.draw('rfunds'); }}));
+
+dash.draw('rfunds', el => {
+  const d = dash.data('funds');
+  el.replaceChildren();
+  if (!window.tzRepPicked.length) return;
+  const rows = window.tzRepPicked.map(n => d.data.find(r => r.fund === n)).filter(Boolean);
+  if (!rows.length) return;
+  const h = document.createElement('h3'); h.className = 'tz-rsec'; h.textContent = '고객님이 선택한 펀드';
+  el.append(h);
+  const f2 = d3.format(',.2f');
+  rows.forEach(r => {
+    const box = document.createElement('div'); box.className = 'tz-rf';
+    const nm = document.createElement('p'); nm.className = 'tz-rfname'; nm.textContent = r.fund;
+    const chips = document.createElement('div'); chips.className = 'tz-rfchips';
+    [['펀드유형', r.ftype], ['자산편입비', r.alloc], ['추종 지수', r.index], ['설정일', r.inception]].forEach(([lab, val]) => {
+      if (!val) return;
+      const s = document.createElement('span'); const e = document.createElement('em'); e.textContent = lab;
+      s.append(e, document.createTextNode(String(val))); chips.append(s);
+    });
+    const t = document.createElement('table'); t.className = 'tz-rfret';
+    const hr = t.createTHead().insertRow(); const br = t.createTBody().insertRow();
+    TZ_PCOLS.forEach(([k, lab]) => {
+      const th = document.createElement('th'); th.textContent = lab; hr.append(th);
+      const td = br.insertCell(); const raw = r[k];
+      if (raw === null || raw === '' || isNaN(+raw)) td.textContent = '-';
+      else { const v = +raw; td.className = window.tzCls(v); td.textContent = (v > 0 ? '+' : '') + f2(v) + '%'; }
+    });
+    const l1 = document.createElement('div'); l1.className = 'tz-rflab'; l1.textContent = '투자대상 · 운용방침';
+    const ds = document.createElement('p'); ds.className = 'tz-rfdesc'; ds.textContent = r.desc || '공시된 설명이 없어요.';
+    box.append(nm, chips, t, l1, ds);
+    const items = String(r.holdings || '').split(';').filter(Boolean).map(s => { const p = s.split('~'); return p[0] + ' ' + d3.format('.2f')(+p[1]) + '%'; });
+    if (items.length) {
+      const l2 = document.createElement('div'); l2.className = 'tz-rflab'; l2.textContent = '보유 자산 구성 (2026.09.30 기준)';
+      const hp = document.createElement('p'); hp.className = 'tz-rfhold'; hp.textContent = items.join(' · ');
+      box.append(l2, hp);
+    }
+    el.append(box);
+  });
+});
+
+dash.draw('rfive', el => {
+  const d = dash.data('funds');
+  el.replaceChildren();
+  const key = (window.tzRep && window.tzRep.key) || 'y1';
+  const rows = d.data.filter(r => r[key] !== null && r[key] !== '' && !isNaN(+r[key])).map(r => Object.assign({}, r, {_v: +r[key]})).sort((a, b) => b._v - a._v);
+  if (!rows.length) return;
+  const h = document.createElement('h3'); h.className = 'tz-rsec'; h.textContent = window.tzPeriods[key] + ' 수익률 BEST 5 · WORST 5';
+  const grid = document.createElement('div'); grid.className = 'tz-rfive';
+  const n = rows.length;
+  [[false, 'BEST 5', 'tz-up'], [true, 'WORST 5', 'tz-down']].forEach(([worst, title, cls]) => {
+    const card = document.createElement('div');
+    const h4 = document.createElement('h4'); h4.className = cls; h4.textContent = title;
+    const t = document.createElement('table'); const tb = t.createTBody();
+    const pick = worst ? rows.slice(-5).reverse() : rows.slice(0, 5);
+    pick.forEach((r, i) => {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = worst ? (n - i) : (i + 1);
+      tr.insertCell().textContent = r.fund;
+      const c = tr.insertCell(); c.className = window.tzCls(r._v); c.textContent = window.tzPct(r._v);
+    });
+    card.append(h4, t); grid.append(card);
+  });
+  el.append(h, grid);
+});
+
+window.tzCmp = window.tzCmp || [];
+dash.draw('cpick', el => tzPicker(el, window.tzCmp, {max: 3, redraw: () => { dash.draw('cpick'); dash.draw('cmp'); }}));
+
+dash.draw('cmp', el => {
+  const d = dash.data('funds');
+  el.replaceChildren();
+  const rows = window.tzCmp.map(n => d.data.find(r => r.fund === n)).filter(Boolean);
+  if (rows.length < 2) {
+    const e = document.createElement('div'); e.className = 'tz-cempty';
+    e.textContent = rows.length ? '한 개 더 고르면 비교가 시작돼요.' : '위에서 비교할 펀드를 2~3개 골라주세요.';
+    el.append(e); return;
+  }
+  const f2 = d3.format(',.2f');
+  const card = document.createElement('div'); card.className = 'tz-ccard';
+  const h = document.createElement('h3'); h.className = 'tz-csec'; h.textContent = '기간별 수익률 (%)';
+  const tw = document.createElement('div'); tw.className = 'tz-ctw';
+  const t = document.createElement('table'); t.className = 'tz-ctable';
+  const hr = t.createTHead().insertRow();
+  const th0 = document.createElement('th'); th0.textContent = '구분'; hr.append(th0);
+  rows.forEach(r => { const th = document.createElement('th'); th.textContent = r.fund; hr.append(th); });
+  const tb = t.createTBody();
+  TZ_PCOLS.forEach(([k, lab]) => {
+    const tr = tb.insertRow();
+    const l = document.createElement('th'); l.scope = 'row'; l.textContent = lab; tr.append(l);
+    const vals = rows.map(r => (r[k] === null || r[k] === '' || isNaN(+r[k])) ? null : +r[k]);
+    const nums = vals.filter(v => v !== null);
+    const mx = nums.length > 1 ? Math.max.apply(null, nums) : null;
+    rows.forEach((r, i) => {
+      const td = tr.insertCell(); const v = vals[i];
+      if (v === null) { td.textContent = '-'; return; }
+      td.className = window.tzCls(v) + (mx !== null && v === mx ? ' tz-cbest' : '');
+      td.textContent = (v > 0 ? '+' : '') + f2(v);
+    });
+  });
+  [['category','유형'],['ftype','펀드유형'],['alloc','자산편입비'],['index','추종 지수'],['inception','설정일']].forEach(([k, lab]) => {
+    const tr = tb.insertRow(); tr.className = 'tz-cinfo';
+    const l = document.createElement('th'); l.scope = 'row'; l.textContent = lab; tr.append(l);
+    rows.forEach(r => { const td = tr.insertCell(); td.textContent = r[k] ? String(r[k]) : '-'; });
+  });
+  tw.append(t); card.append(h, tw); el.append(card);
+
+  const hc = document.createElement('div'); hc.className = 'tz-ccard';
+  const hh = document.createElement('h3'); hh.className = 'tz-csec'; hh.textContent = '보유 자산 구성 (2026.09.30 기준, 합계 100%)';
+  const grid = document.createElement('div'); grid.className = 'tz-cgrid';
+  rows.forEach(r => {
+    const col = document.createElement('div'); col.className = 'tz-ccol';
+    const nm = document.createElement('p'); nm.className = 'tz-cname'; nm.textContent = r.fund;
+    col.append(nm);
+    const items = tzHoldItems(r);
+    if (!items.length) { const e = document.createElement('p'); e.className = 'tz-cnone'; e.textContent = '공시된 보유 종목이 없어요.'; col.append(e); }
+    else {
+      const total = d3.sum(items, it => it.w) || 100;
+      const st = document.createElement('div'); st.className = 'tz-stack tz-cstack';
+      items.forEach(it => { const s = document.createElement('i'); s.style.width = (it.w / total * 100) + '%'; s.style.background = it.col; st.append(s); });
+      col.append(st);
+      const ul = document.createElement('ul'); ul.className = 'tz-chold';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        const dot = document.createElement('b'); dot.className = 'tz-dot'; dot.style.background = it.col;
+        const n = document.createElement('span'); n.textContent = it.n;
+        const w = document.createElement('em'); w.textContent = d3.format('.2f')(it.w) + '%';
+        li.append(dot, n, w); ul.append(li);
+      });
+      col.append(ul);
+    }
+    grid.append(col);
+  });
+  hc.append(hh, grid); el.append(hc);
+
+  const dc = document.createElement('div'); dc.className = 'tz-ccard';
+  const dh = document.createElement('h3'); dh.className = 'tz-csec'; dh.textContent = '투자대상 · 운용방침';
+  const dg = document.createElement('div'); dg.className = 'tz-cgrid';
+  rows.forEach(r => {
+    const col = document.createElement('div'); col.className = 'tz-ccol';
+    const nm = document.createElement('p'); nm.className = 'tz-cname'; nm.textContent = r.fund;
+    const p = document.createElement('p'); p.className = 'tz-cdesc'; p.textContent = r.desc || '공시된 설명이 없어요.';
+    col.append(nm, p); dg.append(col);
+  });
+  dc.append(dh, dg); el.append(dc);
+});
+
+dash.draw('rpubMsg', el => { el.textContent = (window.tzPub && window.tzPub.msg) || ''; });
+
+dash.draw('rto', el => {
+  const g = id => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };
+  const c = g('rCust'), a = g('rAgent');
+  const parts = [];
+  if (c) parts.push(c + ' 고객님께');
+  if (a) parts.push('담당자 ' + a);
+  el.textContent = parts.join(' · ');
+});
+
+dash.draw('reportRows', tb => {
+  const d = dash.data('funds');
+  tb.replaceChildren();
+  const pct = new Set(['m1','m3','m6','y1','y3','y5','ytd','cum']);
+  const s = (window.tzRep && window.tzRep.key) ? window.tzRep : {key: 'y1', dir: 'desc'};
+  const cols = ['fund','ftype','m1','m3','m6','y1','y3','y5','ytd','cum','inception'];
+  const val = r => { const x = r[s.key]; return (x === null || x === '' || isNaN(+x)) ? null : +x; };
+  const rows = d.data.slice().sort((a, b) => { const va = val(a), vb = val(b); if (va === null && vb === null) return 0; if (va === null) return 1; if (vb === null) return -1; return s.dir === 'asc' ? va - vb : vb - va; });
+  const f2 = d3.format(',.2f');
+  rows.forEach(r => {
+    const tr = tb.insertRow();
+    cols.forEach(c => {
+      const td = tr.insertCell(); const raw = r[c];
+      if (pct.has(c)) {
+        if (raw === null || raw === '') { td.textContent = '-'; return; }
+        const v = +raw; td.textContent = (v > 0 ? '+' : '') + f2(v); td.className = window.tzCls(v) + (c === s.key ? ' tz-rsorted' : '');
+      } else td.textContent = raw == null ? '' : String(raw);
+    });
+  });
+});
+
+</script>
+</body>
+</html>
