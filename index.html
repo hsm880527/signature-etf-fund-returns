@@ -316,6 +316,13 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size
   .tz-ctable thead th{font-size:12px}
   .tz-cgrid{grid-template-columns:1fr}
 }
+.tz-pdfp{padding:26px 22px !important}
+.tz-pdfp .tz-rtitle{font-size:22px}
+.tz-pdfp .tz-rtable{font-size:11px}
+.tz-pdfp .tz-rtable th,.tz-pdfp .tz-rtable td{padding:6px 4px}
+.tz-pdfp .tz-rtable td:first-child{white-space:normal;word-break:keep-all;min-width:130px}
+.tz-pdfp .tz-rfret{font-size:11.5px}
+.tz-pdfp .tz-rfive{grid-template-columns:1fr 1fr}
 @media print{
   .tz{max-width:none;padding:0}
   .tz>*:not(#report){display:none !important}
@@ -633,21 +640,22 @@ var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년']
         scale: 2, backgroundColor: '#ffffff', windowWidth: 1200, logging: false,
         onclone: doc => {
           const p = doc.querySelector('#report .tz-paper');
-          if (p) { p.style.width = '1100px'; p.style.maxWidth = 'none'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; }
+          if (p) { p.classList.add('tz-pdfp'); p.style.width = '820px'; p.style.maxWidth = 'none'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; p.style.border = '0'; }
           doc.querySelectorAll('.tz-rtw').forEach(x => { x.style.overflow = 'visible'; });
           if (!p) return;
           const pr = p.getBoundingClientRect();
           const rel = el => { const r = el.getBoundingClientRect(); return {t: r.top - pr.top, b: r.bottom - pr.top}; };
           marks.w = pr.width;
           marks.breaks = [];
-          p.querySelectorAll('.tz-rhead, .tz-rto, .tz-rf, .tz-rfive > div, .tz-rsec, .tz-rtable tbody tr, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).b));
+          p.querySelectorAll('.tz-rhead, .tz-rto, .tz-rf, .tz-rfive > div, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).b));
+          p.querySelectorAll('.tz-rtable tbody tr').forEach((el, i) => { if (i >= 2) marks.breaks.push(rel(el).b); });
           p.querySelectorAll('.tz-rsec, .tz-rf, .tz-rfive, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).t - 4));
           const th = p.querySelector('.tz-rtable thead'), tb = p.querySelector('.tz-rtable tbody');
           if (th && tb) { marks.head = rel(th); marks.body = rel(tb); }
         }
       });
-      const pdf = new window.jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4'});
-      const m = 10, pw = 297 - m * 2, ph = 210 - m * 2;
+      const pdf = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4'});
+      const m = 10, pw = 210 - m * 2, ph = 297 - m * 2;
       const pxPerMm = canvas.width / pw;
       const pageH = Math.floor(ph * pxPerMm);
       const k = canvas.width / (marks.w || canvas.width / 2);
