@@ -323,7 +323,7 @@ body{margin:0;background:var(--color-bg);color:var(--color-fg);-webkit-text-size
 .tz-pdfp .tz-rtitle{font-size:22px}
 .tz-pdfp .tz-rtable{font-size:10.5px;line-height:1.3}
 .tz-pdfp .tz-rtable th,.tz-pdfp .tz-rtable td{padding:3.5px 4px}
-.tz-pdfp .tz-rsec-all{margin-top:4px}
+.tz-pdfp .tz-rsec-all{margin-top:18px}
 .tz-pdfp .tz-rdisc{margin-top:8px;padding:7px 10px 7px 22px;font-size:9.5px;line-height:1.5;border-radius:8px}
 .tz-pdfp .tz-rfret{font-size:11.5px}
 .tz-pdfp .tz-rfive{grid-template-columns:1fr 1fr}
@@ -657,7 +657,8 @@ var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년']
           p.querySelectorAll('.tz-rsec, .tz-rf, .tz-rfive, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).t - 4));
           const th = p.querySelector('.tz-rtable thead'), tb = p.querySelector('.tz-rtable tbody');
           if (th && tb) { marks.head = rel(th); marks.body = rel(tb); }
-          const all = p.querySelector('.tz-rsec-all'); if (all) marks.allTop = rel(all).t - 6;
+          const all = p.querySelector('.tz-rsec-all');
+          if (all) { let prev = all.previousElementSibling; while (prev && !prev.getBoundingClientRect().height) prev = prev.previousElementSibling; marks.allTop = prev ? (rel(prev).b + rel(all).t) / 2 : rel(all).t - 2; }
         }
       });
       const pdf = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'mm', format: 'a4'});
