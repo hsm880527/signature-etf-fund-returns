@@ -625,28 +625,48 @@ var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년']
       setMsg('PDF를 만드는 중이에요…');
       if (!window.html2canvas || !window.jspdf) throw {code: 'lib'};
       const paper = document.querySelector('#report .tz-paper');
+      const marks = {};
       const canvas = await window.html2canvas(paper, {
         scale: 2, backgroundColor: '#ffffff', windowWidth: 1200, logging: false,
         onclone: doc => {
           const p = doc.querySelector('#report .tz-paper');
           if (p) { p.style.width = '1100px'; p.style.maxWidth = 'none'; p.style.boxShadow = 'none'; p.style.borderRadius = '0'; }
           doc.querySelectorAll('.tz-rtw').forEach(x => { x.style.overflow = 'visible'; });
+          if (!p) return;
+          const pr = p.getBoundingClientRect();
+          const rel = el => { const r = el.getBoundingClientRect(); return {t: r.top - pr.top, b: r.bottom - pr.top}; };
+          marks.w = pr.width;
+          marks.breaks = [];
+          p.querySelectorAll('.tz-rhead, .tz-rto, .tz-rf, .tz-rfive > div, .tz-rsec, .tz-rtable tbody tr, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).b));
+          p.querySelectorAll('.tz-rsec, .tz-rf, .tz-rfive, .tz-rdisc').forEach(el => marks.breaks.push(rel(el).t - 4));
+          const th = p.querySelector('.tz-rtable thead'), tb = p.querySelector('.tz-rtable tbody');
+          if (th && tb) { marks.head = rel(th); marks.body = rel(tb); }
         }
       });
       const pdf = new window.jspdf.jsPDF({orientation: 'landscape', unit: 'mm', format: 'a4'});
       const m = 10, pw = 297 - m * 2, ph = 210 - m * 2;
       const pxPerMm = canvas.width / pw;
-      const sliceH = Math.floor(ph * pxPerMm);
+      const pageH = Math.floor(ph * pxPerMm);
+      const k = canvas.width / (marks.w || canvas.width / 2);
+      const brk = (marks.breaks || []).map(v => Math.round(v * k)).filter(v => v > 0).sort((a, b) => a - b);
+      const head = marks.head ? {t: Math.round(marks.head.t * k), h: Math.round((marks.head.b - marks.head.t) * k)} : null;
+      const body = marks.body ? {t: Math.round(marks.body.t * k), b: Math.round(marks.body.b * k)} : null;
       let y = 0, first = true;
-      while (y < canvas.height) {
-        const h = Math.min(sliceH, canvas.height - y);
-        const c = document.createElement('canvas'); c.width = canvas.width; c.height = h;
-        const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, h);
-        ctx.drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
+      while (y < canvas.height - 2) {
+        const rep = !!(head && body && y > body.t + 2 && y < body.b - 2);
+        const room = pageH - (rep ? head.h : 0);
+        let end = Math.min(y + room, canvas.height);
+        if (end < canvas.height) { const cands = brk.filter(v => v > y + 40 && v <= end); if (cands.length) end = cands[cands.length - 1]; }
+        const h = end - y, off = rep ? head.h : 0;
+        const c = document.createElement('canvas'); c.width = canvas.width; c.height = h + off;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+        if (rep) ctx.drawImage(canvas, 0, head.t, canvas.width, head.h, 0, 0, canvas.width, head.h);
+        ctx.drawImage(canvas, 0, y, canvas.width, h, 0, off, canvas.width, h);
         if (!first) pdf.addPage();
-        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, pw, h / pxPerMm);
-        first = false; y += h;
+        pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', m, m, pw, (h + off) / pxPerMm);
+        first = false; y = end;
       }
+      window.tzLastPdf = pdf;
       const d = new Date();
       const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
       const custEl = document.getElementById('rCust');
