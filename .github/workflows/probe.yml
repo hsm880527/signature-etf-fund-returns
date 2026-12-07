@@ -8,16 +8,11 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Fetch disclosure page
+      - uses: actions/checkout@v4
+      - name: Fetch
         run: |
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-          curl -s -c jar -A "$UA" -o get.html -w "GET %{http_code} %{size_download}\n" https://www.cardif.co.kr/disclosure/papav101.do || echo "GET failed $?"
-          echo "--- forms"; grep -io '<form[^>]*>' get.html || true
-          grep -io '<select[^>]*>' get.html | head -20 || true
-          echo "--- hints"; grep -n -i 'select_file_btn\|productList' get.html | head -30 || true
+          curl -s -c jar -A "$UA" -o get.html https://www.cardif.co.kr/disclosure/papav101.do
           U=https://www.cardif.co.kr/pa/pav/rest/selectSpecialAccountList.do
-          curl -s -b jar -A "$UA" -H 'X-Requested-With: XMLHttpRequest' -H 'Referer: https://www.cardif.co.kr/disclosure/papav101.do' -d 'listType=search&productcode=5912' -o a.json -w "FORM %{http_code} %{size_download}\n" $U
-          head -c 1500 a.json; echo
-          curl -s -b jar -A "$UA" -H 'X-Requested-With: XMLHttpRequest' -H 'Content-Type: application/json' -H 'Referer: https://www.cardif.co.kr/disclosure/papav101.do' -d '{"listType":"search","productcode":"5912"}' -o b.json -w "JSON %{http_code} %{size_download}\n" $U
-          head -c 1500 b.json; echo
-          grep -o '"[a-z_]*nm"[^,]*' a.json b.json | head -8 || true
+          curl -s -b jar -A "$UA" -H 'X-Requested-With: XMLHttpRequest' -H 'Content-Type: application/json' -H 'Referer: https://www.cardif.co.kr/disclosure/papav101.do' -d '{"listType":"search","productcode":"5912"}' -o b.json $U
+          python3 tools/probe.py
