@@ -1,0 +1,31 @@
+name: 수익률 자동 업데이트
+on:
+  schedule:
+    - cron: '0 13 * * *'   # 매일 밤 10시 (한국 시간)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/update_returns.py
+      - .github/workflows/update.yml
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: update-returns
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 공시 수익률 읽어서 반영
+        run: python3 tools/update_returns.py
+      - name: 바뀐 내용 저장
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "변경 없음"; exit 0; fi
+          D=$(grep -o '공시 기준일 [0-9.]*' index.html | head -1)
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -am "수익률 자동 업데이트 ($D)"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
