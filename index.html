@@ -670,12 +670,15 @@ var TZ_PCOLS = [['m1','1개월'],['m3','3개월'],['m6','6개월'],['y1','1년']
   if (pubBtn) pubBtn.addEventListener('click', async () => {
     if (window.tzPub.busy) return;
     const setMsg = m => { window.tzPub.msg = m; dash.draw('rpubMsg'); };
-    if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    if (/KAKAOTALK/i.test(navigator.userAgent) && /Android/i.test(navigator.userAgent)) {
       const g = id => { const x = document.getElementById(id); return x ? x.value.trim() : ''; };
       const st = {k: window.tzRep.key, d: window.tzRep.dir, p: window.tzRepPicked || [], c: g('rCust'), a: g('rAgent')};
       const url = location.origin + location.pathname + '#rep=' + encodeURIComponent(JSON.stringify(st));
-      setMsg('카카오톡 안에서는 파일 저장이 안 돼서 휴대폰 기본 브라우저로 열어드릴게요. 열린 화면에서 리포트 PDF 발행을 한 번 더 눌러 주세요.');
-      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      setMsg('카카오톡 안에서는 파일 저장이 안 돼서 크롬으로 열어드릴게요. 열린 화면에서 리포트 PDF 발행을 한 번 더 눌러 주세요.');
+      const ext = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      let left = false; const onHide = () => { left = true; }; document.addEventListener('visibilitychange', onHide, {once: true});
+      setTimeout(() => { if (!left && !document.hidden) location.href = ext; }, 1500);
+      location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
       return;
     }
     window.tzPub.busy = true; pubBtn.setAttribute('aria-busy', 'true');
