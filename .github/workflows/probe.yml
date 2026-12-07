@@ -15,6 +15,6 @@ jobs:
           echo "--- forms"; grep -io '<form[^>]*>' get.html || true
           grep -io '<select[^>]*>' get.html | head -20 || true
           echo "--- hints"; grep -n -i 'select_file_btn\|productList' get.html | head -30 || true
-          curl -s -b jar -A "$UA" -o post.html -w "POST %{http_code} %{size_download}\n" -d "productList=5912" https://www.cardif.co.kr/disclosure/papav101.do || echo "POST failed $?"
-          echo "--- post"; grep -o '기준일[^<]\{0,40\}' post.html | head -5 || true
-          grep -o 'ETF[^<]\{0,30\}' post.html | head -10 || true
+          echo "--- js"; sed -n '860,900p' get.html
+          grep -n 'url\s*[:=]\|\.do' get.html | grep -v '<link\|<script src\|href="/' | head -60
+          grep -n -A30 'function getFundIncomeRate' get.html | head -60
