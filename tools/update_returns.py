@@ -67,7 +67,7 @@ def main():
 
     data = json.dumps(funds, ensure_ascii=False).replace('<', '\\u003c')
     out = s[:m.start(2)] + data + s[m.end(2):]
-    out = out.replace(old, new_date)
+    out = out.replace('기준일 ' + old, '기준일 ' + new_date)
     if out == s:
         print('변경 없음 (기준일 %s)' % new_date)
         return
