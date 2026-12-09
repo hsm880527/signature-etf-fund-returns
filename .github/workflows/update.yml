@@ -1,7 +1,8 @@
 name: 수익률 자동 업데이트
 on:
   schedule:
-    - cron: '0 13 * * *'   # 매일 밤 10시 (한국 시간)
+    - cron: '7 13 * * *'    # 매일 밤 10시 7분 (한국 시간)
+    - cron: '37 14 * * *'   # 늦어질 때를 대비한 예비 실행 (밤 11시 37분)
   workflow_dispatch:
   push:
     branches: [main]
